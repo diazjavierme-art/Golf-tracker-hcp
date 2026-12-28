@@ -811,43 +811,46 @@ const DAYS = {
 const FOOD = {
   pollo:{n:'Pechuga de pollo',k:112,p:23,c:'prot'}, bacalao:{n:'Bacalao fresco o desalado',k:80,p:18,c:'prot'},
   espada:{n:'Pez espada',k:140,p:19.5,c:'prot'}, ternera:{n:'Ternera magra',k:135,p:21,c:'prot'},
+  entrecot:{n:'Entrecot de vacuno (sin la grasa del borde)',k:180,p:21,c:'prot'},
   gambas:{n:'Gambas peladas',k:85,p:18,c:'prot'}, huevo:{n:'Huevos',u:1,k:75,p:6.5,c:'prot'},
   batido:{n:'Queso fresco batido 0 %',k:46,p:8,c:'lac'}, griego:{n:'Yogur griego natural',u:1,k:120,p:5.5,c:'lac'},
-  arroz:{n:'Arroz',k:355,p:7,c:'hid',s:'en seco'}, pasta:{n:'Pasta integral',k:345,p:13,c:'hid',s:'en seco'},
+  arroz:{n:'Arroz integral',k:355,p:7.5,c:'hid',s:'en seco'}, pasta:{n:'Pasta integral',k:345,p:13,c:'hid',s:'en seco'},
   patata:{n:'Patata',k:77,p:2,c:'hid'}, garbanzo:{n:'Garbanzos cocidos',k:130,p:8,c:'hid'}, avena:{n:'Copos de avena',k:370,p:13,c:'hid'},
   tomate:{n:'Tomate',k:19,p:.9,c:'ver'}, cebolla:{n:'Cebolla',k:38,p:1.1,c:'ver'}, pimiento:{n:'Pimiento',k:27,p:1,c:'ver'},
-  lechuga:{n:'Lechuga',k:15,p:1.3,c:'ver'}, pepino:{n:'Pepino',k:14,p:.7,c:'ver'}, calabacin:{n:'Calabacín',k:17,p:1.2,c:'ver'},
+  lechuga:{n:'Lechuga iceberg',k:15,p:1.3,c:'ver'}, pepino:{n:'Pepino',k:14,p:.7,c:'ver'}, calabacin:{n:'Calabacín',k:17,p:1.2,c:'ver'},
   calabaza:{n:'Calabaza',k:28,p:1,c:'ver'}, puerro:{n:'Puerro',k:40,p:1.5,c:'ver'}, espinaca:{n:'Espinacas',k:23,p:2.8,c:'ver'},
   champi:{n:'Champiñones',k:24,p:3,c:'ver'}, zanahoria:{n:'Zanahoria',k:40,p:.9,c:'ver'}, rucula:{n:'Rúcula',k:25,p:2.6,c:'ver'},
   escarola:{n:'Escarola',k:17,p:1.3,c:'ver'}, maiz:{n:'Maíz cocido',k:90,p:3,c:'ver'}, aceituna:{n:'Aceitunas',k:145,p:1,c:'bas'},
   fruta:{n:'Fruta (plátano, manzana, naranja)',k:62,p:.7,c:'fru'}, manzana:{n:'Manzana',k:52,p:.3,c:'fru'}, naranja:{n:'Naranja',k:47,p:.9,c:'fru'},
-  granada:{n:'Granada',k:83,p:1.7,c:'fru'}, aguacate:{n:'Aguacate',k:160,p:2,c:'fru'}, nueces:{n:'Nueces',k:654,p:15,c:'bas'}, aceite:{n:'Aceite de oliva virgen extra',k:900,p:0,c:'bas'}
+  arandano:{n:'Arándanos',k:57,p:.7,c:'fru'}, granada:{n:'Granada',k:83,p:1.7,c:'fru'}, aguacate:{n:'Aguacate',k:160,p:2,c:'fru'}, nueces:{n:'Nueces',k:654,p:15,c:'bas'}, aceite:{n:'Aceite de oliva virgen extra',k:900,p:0,c:'bas'}
 };
 const FOOD_CAT = [['prot','Proteínas'],['lac','Lácteos'],['hid','Arroz, pasta, patata y legumbre'],['ver','Verduras'],['fru','Fruta'],['bas','Básicos']];
-const MERIENDA = { t:'Merienda', n:'Queso fresco batido con avena, fruta y nueces', d:'Mézclalo todo en un bol. Canela al gusto, sin azúcar.', i:{batido:300,avena:50,fruta:150,nueces:25} };
+const MERIENDA = { t:'Merienda', n:'Queso fresco batido con avena, arándanos, fruta y nueces', d:'Mézclalo todo en un bol. Canela al gusto, sin azúcar.', i:{batido:300,avena:50,arandano:30,fruta:120,nueces:25} };
 const MENU = {
   1:[ {t:'Comida',n:'Bacalao al horno con patata y pimientos',e:'Ensalada de tomate, cebolla y aceitunas',d:'Horno a 200 °C. Patata en rodajas y pimiento con aceite, 25-30 min. Pon encima el bacalao con ajo y perejil, 10-12 min más.',i:{bacalao:220,patata:400,pimiento:120,tomate:150,cebolla:40,aceituna:25,aceite:20,fruta:150}},
       MERIENDA,
-      {t:'Cena',n:'Tortilla de 3 huevos con patata cocida',e:'Ensalada de lechuga, tomate y pepino',d:'De postre, un yogur griego natural.',i:{huevo:3,patata:200,lechuga:80,tomate:100,pepino:80,aceite:15,griego:1}} ],
+      {t:'Cena',n:'Tortilla de 3 huevos con patata cocida',e:'Ensalada de iceberg y tomate',d:'De postre, un yogur griego natural.',i:{huevo:3,patata:200,lechuga:80,tomate:100,aceite:15,griego:1}} ],
   2:[ {t:'Comida',n:'Pollo con arroz y verduras',d:'Saltea el pollo en tiras con calabacín, zanahoria y pimiento. Sirve con el arroz.',i:{pollo:180,arroz:100,calabacin:120,zanahoria:60,pimiento:80,aceite:15,fruta:150}},
       MERIENDA,
       {t:'Cena',n:'Crema de calabacín y 3 huevos cocidos',e:'Ensalada pequeña de tomate',d:'Crema sin nata: calabacín, puerro y patata, triturados con una cucharada de aceite. De postre, un yogur griego.',i:{calabacin:250,puerro:60,patata:150,huevo:3,tomate:100,aceite:15,griego:1}} ],
   3:[ {t:'Comida',n:'Garbanzos con espinacas y huevo',d:'Sofríe ajo y cebolla, añade espinacas, garbanzos y pimentón. Corona con los huevos cocidos o a la plancha.',i:{garbanzo:350,espinaca:150,huevo:2,cebolla:60,tomate:80,aceite:15,fruta:150}},
       MERIENDA,
-      {t:'Cena',n:'Pollo a la plancha con arroz',e:'Ensalada de rúcula, zanahoria y manzana',d:'Media hora antes, marina el pollo con limón y especias.',i:{pollo:200,arroz:60,rucula:60,zanahoria:60,manzana:80,aceite:15}} ],
+      {t:'Cena',n:'Pollo a la plancha con arroz',e:'Ensalada de iceberg, zanahoria y manzana',d:'Media hora antes, marina el pollo con limón y especias.',i:{pollo:200,arroz:60,lechuga:60,zanahoria:60,manzana:80,aceite:15}} ],
   4:[ {t:'Comida',n:'Pasta integral con pollo y tomate',e:'Ensalada de espinacas, champiñón crudo y tomate',d:'Salsa de tomate natural con cebolla y orégano. Sin nata ni queso curado.',i:{pasta:100,pollo:150,tomate:250,cebolla:40,espinaca:50,champi:50,aceite:15,fruta:150}},
       MERIENDA,
       {t:'Cena',n:'Revuelto de champiñones y gambas con patata',d:'Saltea ajo, champiñones y gambas; añade los huevos al final, a fuego bajo.',i:{huevo:2,gambas:120,champi:150,patata:250,aceite:15,griego:1}} ],
-  5:[ {t:'Comida',n:'Pez espada a la plancha con arroz',e:'Ensalada de lechuga, pimiento y maíz',d:'Plancha fuerte, 2-3 min por lado, con ajo, perejil y limón. Una vez por semana como mucho, por el mercurio.',i:{espada:180,arroz:100,lechuga:80,pimiento:60,maiz:50,aceite:15,fruta:150}},
+  5:[ {t:'Comida',n:'Pez espada a la plancha con arroz',e:'Ensalada de iceberg, pimiento y maíz',d:'Plancha fuerte, 2-3 min por lado, con ajo, perejil y limón. Una vez por semana como mucho, por el mercurio.',i:{espada:180,arroz:100,lechuga:80,pimiento:60,maiz:50,aceite:15,fruta:150}},
       MERIENDA,
-      {t:'Cena',n:'Crema de calabaza y tortilla francesa de 3 huevos',d:'Crema sin nata: calabaza, puerro y patata, con una cucharada de aceite. De postre, un yogur griego.',i:{calabaza:250,puerro:60,patata:150,huevo:3,aceite:15,griego:1}} ],
-  6:[ {t:'Comida',n:'Ternera magra con patata y verduras',d:'Ternera a la plancha; patata y verduras al horno o al vapor.',i:{ternera:180,patata:400,calabacin:120,pimiento:80,cebolla:40,aceite:20,fruta:150}},
+      {t:'Cena',n:'Crema de zanahoria y tortilla francesa de 3 huevos',d:'Crema sin nata: zanahoria, puerro y patata, con una cucharada de aceite. De postre, un yogur griego.',i:{zanahoria:250,puerro:60,patata:150,huevo:3,aceite:15,griego:1}} ],
+  6:[ {t:'Comida',n:'Entrecot con patata y verduras',d:'Entrecot a la plancha sin aceite, retirando la grasa del borde; patata y verduras al horno o al vapor.',i:{entrecot:200,patata:400,calabacin:120,pimiento:80,cebolla:40,aceite:15,fruta:150}},
       MERIENDA,
       {t:'Cena',n:'Ensalada completa de pollo, huevo, tomate y aguacate',d:'Plato único. Añade el arroz o los garbanzos fríos a la ensalada.',i:{pollo:130,huevo:1,garbanzo:120,tomate:120,lechuga:100,aguacate:80,aceite:10}} ],
   0:[ {t:'Comida',n:'Comida libre',d:'Lo que te apetezca, sin repetir plato.',libre:true},
       MERIENDA,
-      {t:'Cena',n:'Crema de verduras y bacalao a la plancha',e:'Ensalada de escarola, naranja y granada',d:'Crema sin nata, con calabacín, puerro, zanahoria y patata.',i:{calabacin:150,puerro:60,zanahoria:80,patata:150,bacalao:200,escarola:60,naranja:80,granada:30,aceite:15}} ]
+      {t:'Cena',n:'Crema de verduras y bacalao a la plancha',e:'Ensalada de iceberg y naranja',d:'Crema sin nata, con calabacín, puerro, zanahoria y patata.',i:{calabacin:150,puerro:60,zanahoria:80,patata:150,bacalao:200,lechuga:60,naranja:100,aceite:15}} ]
 };
+// Semana del 28 de diciembre de 2026: el lunes, bacalao al pil pil ya preparado
+if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil',e:'Ensalada de iceberg y tomate',d:'Plato preparado. Escurre la salsa, que es casi todo aceite, y aliña la ensalada solo con vinagre. Las calorías son una estimación: mira el envase.',i:{bacalao:200,aceite:30,lechuga:60,tomate:100,fruta:150}};
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_COOL = { t:'Bici suave', min:4, ex:[ {n:'Bici suave',q:'4 min',d:'Para bajar pulsaciones. Si vas justo de tiempo, quita esto y no el abdomen.'} ] };
 const EX_GOLF = { t:'Estiramientos de golf', min:15, ex:[
@@ -862,7 +865,7 @@ const EX_GOLF = { t:'Estiramientos de golf', min:15, ex:[
 const FZA_A = { n:'Fuerza A', min:60, blocks:[ EX_WARM,
   { t:'Fuerza', min:28, rounds:1, ex:[
     {n:'Sentadilla a una silla',q:'10 repeticiones',d:'Baja hasta rozar el asiento con la espalda recta. Al principio, sin peso.'},
-    {n:'Remo con banda, sentado',q:'12 repeticiones',d:'Pecho alto y codos pegados. Tira hacia las costillas sin echarte atrás.'},
+    {n:'Remo con banda, sentado',q:'12 repeticiones',d:'Haz un nudo en la banda y déjalo al otro lado de una puerta cerrada, en el lado de las bisagras y a la altura del pecho. Siéntate en una silla de frente y tira hacia las costillas, sin echarte atrás. Sin puerta: remo con mancuerna de 5 kg, con la otra mano apoyada en la silla y la espalda recta.'},
     {n:'Curl de bíceps sentado',q:'12 repeticiones, 3 o 5 kg',d:'Espalda apoyada, codos quietos. Baja en 3 segundos.'},
     {n:'Press de pecho con banda, sentado',q:'12 repeticiones',d:'Banda por detrás del respaldo. Empuja al frente sin despegar la espalda.'},
     {n:'Puente de glúteos',q:'12 repeticiones',d:'Sube hasta alinear rodillas, cadera y hombros. No arquees la lumbar.'} ] },
@@ -873,7 +876,7 @@ const FZA_A = { n:'Fuerza A', min:60, blocks:[ EX_WARM,
 const FZA_B = { n:'Fuerza B', min:60, blocks:[ EX_WARM,
   { t:'Fuerza', min:28, rounds:1, ex:[
     {n:'Flexiones en la pared',q:'10 repeticiones',d:'Cuerpo en línea, codos a 45°. Cuanto más lejos los pies, más cuesta.'},
-    {n:'Tríceps con banda',q:'12 repeticiones',d:'Banda anclada arriba, codos pegados al cuerpo.'},
+    {n:'Tríceps con banda',q:'12 repeticiones',d:'El mismo nudo, por encima de la puerta cerrada. Codos pegados al cuerpo; estira los brazos hacia abajo.'},
     {n:'Elevaciones laterales sentado',q:'10 repeticiones, 3 kg',d:'Sube solo hasta la altura del hombro. Si molesta el derecho, sáltatelo.'},
     {n:'Apertura de banda al pecho',q:'12 repeticiones',d:'Brazos al frente; abre juntando los omóplatos.'},
     {n:'Subida a un escalón bajo',q:'8 por pierna',d:'Empuja con el talón y baja despacio.'} ] },
@@ -1437,7 +1440,7 @@ function renderMenu() {
   document.querySelectorAll('#food-tabs .tab').forEach(function(b){ var on = b.getAttribute('data-ft')===currentFoodTab; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   var c = document.getElementById('food-container');
   if (currentFoodTab === 'compra') {
-    var got = jget('j_shop', {}), wk = weekKeys()[0]; if (got.w !== wk) got = {w:wk};
+    var wk = weekKeys()[0], got = shopState(wk);
     c.innerHTML = '<section class="blk"><p class="sm">Para una persona y toda la semana, sin contar la comida libre del domingo.</p><button class="btn" onclick="copiarListaCompra()">Copiar la lista</button></section>'+
       shopList().map(function(g){ return '<section class="blk"><h2>'+g.t+'</h2><div class="rows">'+g.items.map(function(x){ var on = !!got[x.f];
         return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleShop(\''+x.f+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx line"><strong>'+x.n+'</strong><b>'+x.q+'</b></span></button>'; }).join('')+'</div></section>'; }).join('');
@@ -1449,12 +1452,14 @@ function renderMenu() {
     MENU[dow].map(function(m,i){ return mealRow(m, i, !!d.m[i], true); }).join('')+
     '<p class="sm pad">Pesos en crudo y valores aproximados. Mide el aceite con cuchara: 10 g son una cucharada. Si entrenas temprano y te mareas, desayuna ese día.</p>';
 }
-function toggleShop(f) { var wk = weekKeys()[0], g = jget('j_shop', {}); if (g.w !== wk) g = {w:wk}; g[f] = g[f]?0:1; jset('j_shop', g); renderMenu(); }
+function toggleShop(f) { var g = shopState(weekKeys()[0]); g[f] = g[f]?0:1; jset('j_shop', g); renderMenu(); }
 function copiarListaCompra() {
   var text = 'Lista de la compra, 1 semana\n\n' + shopList().map(function(g){ return g.t+'\n'+g.items.map(function(x){ return '- '+x.n+': '+x.q; }).join('\n'); }).join('\n\n');
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ showToast('Lista copiada'); }, function(){ showToast('No se pudo copiar'); });
   else showToast('No se pudo copiar');
 }
+// Lo que ya hay en casa la primera semana sale marcado
+function shopState(wk) { var g = jget('j_shop', {}); if (g.w !== wk) { g = {w:wk}; if (wk === '2026-12-28') ['aceite','griego','espada','aguacate','avena'].forEach(function(f){ g[f] = 1; }); } return g; }
 
 // ══════════════════════════════════════════════════════════
 // FISIO · ejercicios del fisio, 2 veces al día
