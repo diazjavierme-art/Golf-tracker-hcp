@@ -346,6 +346,8 @@ h1,h2,h3{text-wrap:balance}
 [hidden]{display:none!important}
 .job:not(:has(.ring))>*{grid-column:1/-1}
 .fs-scale{grid-template-columns:repeat(10,minmax(0,1fr))}.fs-scale button{aspect-ratio:auto;height:40px}
+#nueva{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:auto;max-width:608px;margin-inline:auto;z-index:150}
+button,[role=button]{touch-action:manipulation}
 </style>
 
 </head>
@@ -954,6 +956,7 @@ function navigate(s) {
   document.getElementById('screen-'+s).classList.add('active');
   var nb = document.getElementById('nav-'+({train:'golf',report:'golf'}[s]||s)); if (nb) nb.classList.add('active');
   window.scrollTo(0,0);
+  conLectura(function(){
   if (s==='home')    renderHome();
   if (s==='golf')    renderHome();
   if (s==='food')    renderPlan();
@@ -961,6 +964,7 @@ function navigate(s) {
   if (s==='fit')     renderFitScreen();
   if (s==='report')  renderReport();
   if (s==='ajustes') renderAjustes();
+  });
 }
 function goTrain(d) { iniciarSesion(d); }
 
@@ -968,14 +972,15 @@ function goTrain(d) { iniciarSesion(d); }
 // HOME
 // ══════════════════════════════════════════════════════════
 function renderHome() {
-  var now = new Date();
-  document.getElementById('sessions-done').textContent = sessions.length;
-  document.getElementById('streak-num').textContent = calcStreak();
-  renderPlan();
-  document.getElementById('golf-hcp').textContent = 'Hándicap '+getHCP().toFixed(1).replace('.',',');
-  renderWeekGrid();
-  renderHCPCard();
-  renderHomeFisio();
+  var s = activa();
+  if (s === 'golf') {
+    document.getElementById('sessions-done').textContent = sessions.length;
+    document.getElementById('streak-num').textContent = calcStreak();
+    renderWeekGrid(); renderHCPCard();
+  } else if (s === 'home') {
+    renderPlan(); renderHomeFisio();
+    document.getElementById('golf-hcp').textContent = 'Hándicap '+getHCP().toFixed(1).replace('.',',');
+  }
 }
 
 function renderHCPCard() {
@@ -1332,7 +1337,10 @@ function renderStats() {
 // ── Estado del plan (por fecha, así cada día empieza limpio) ──
 var DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 var selKey = null, currentFoodTab = 'dia';
-function jget(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } }
+var lectura = null; // mientras se dibuja una pantalla, cada dato guardado se lee una sola vez
+function conLectura(f) { var ya = lectura; if (!ya) lectura = {}; try { return f(); } finally { if (!ya) lectura = null; } }
+function jget(k, d) { if (lectura) return k in lectura ? lectura[k] : (lectura[k] = jlee(k, d)); return jlee(k, d); }
+function jlee(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } }
 function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { showToast('No se ha podido guardar en este navegador'); } }
 function esc(s) { return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function keyDate(k) { var p = k.split('-'); return new Date(+p[0], p[1]-1, +p[2]); }
@@ -1366,12 +1374,16 @@ function weekStrip() {
       ring(p.pct, 18, 44, d.getDate())+'<span>'+(k===hoy?'hoy':n.slice(0,3).toLowerCase())+'</span></button>';
   }).join('') + '</div>';
 }
-function drawStrips() { document.querySelectorAll('[data-strip]').forEach(function(el){ el.innerHTML = weekStrip(); }); }
+function drawStrips() { document.querySelectorAll('#screen-home [data-strip]').forEach(function(el){ el.innerHTML = weekStrip(); }); }
 function pickDay(k) { selKey = k === fisioKey() ? null : k; renderPlan(); }
-function renderPlan() {
-  drawStrips(); renderHoy(); renderMenu();
-  if (currentFitTab === 'plan') renderFitScreen();
-}
+function activa() { var e = document.querySelector('.screen.active'); return e ? e.id.slice(7) : 'home'; }
+// Solo se dibuja la pantalla visible; las demás se dibujan al entrar en ellas
+function renderPlan() { conLectura(function(){
+  var s = activa();
+  if (s === 'home') { drawStrips(); renderHoy(); }
+  else if (s === 'food') renderMenu();
+  else if (s === 'fit' && currentFitTab === 'plan') renderFitScreen();
+}); }
 function mealRow(m, i, on, full) {
   var x = mealKcal(m);
   var head = '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleMeal('+i+')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><small>'+m.t+(m.libre?'':', '+x.k+' kcal')+'</small><strong>'+m.n+'</strong>'+(m.e?'<em>'+m.e+'</em>':'')+'</span></button>';
@@ -1484,6 +1496,26 @@ function copiarListaCompra() {
 // Lo que ya hay en casa la primera semana sale marcado
 function shopState(wk) { var g = jget('j_shop', {}); if (g.w !== wk) { g = {w:wk}; if (wk === '2026-12-28') ['aceite','griego','espada','aguacate','avena','pilpil','granola'].forEach(function(f){ g[f] = 1; }); } return g; }
 
+// ── Arranque sin red, aviso de versión nueva y cambio de día ──
+function avisoVersion() {
+  if (document.getElementById('nueva')) return;
+  var b = document.createElement('button'); b.id = 'nueva'; b.className = 'btn pri';
+  b.textContent = 'Hay una versión nueva. Toca para actualizar'; b.onclick = function(){ location.reload(); };
+  document.body.appendChild(b);
+}
+(function(){
+  var dia = fisioKey(), sw = /(^|\.)github\.io$|^localhost$/.test(location.hostname) && navigator.serviceWorker;
+  if (sw) {
+    sw.addEventListener('message', function(e){ if (e.data === 'nueva') avisoVersion(); });
+    window.addEventListener('load', function(){ sw.register('sw.js').catch(function(){}); });
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    if (dia !== fisioKey()) { dia = fisioKey(); selKey = null; if (['home','food','fit'].indexOf(activa()) >= 0) navigate(activa()); }
+    if (sw && sw.controller) sw.controller.postMessage('comprueba');
+  });
+})();
+
 // ══════════════════════════════════════════════════════════
 // FISIO · ejercicios del fisio, una vez al día
 // ══════════════════════════════════════════════════════════
@@ -1519,7 +1551,7 @@ var currentFitTab = 'plan';
 
 
 function fisioKey(d) { d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function fisioLoad() { try { return JSON.parse(localStorage.getItem('j_fisio')||'{}'); } catch(e) { return {}; } }
+function fisioLoad() { return jget('j_fisio', {}); }
 function fisioSave(st) { try { localStorage.setItem('j_fisio', JSON.stringify(st)); } catch(e) {} }
 function fisioDay(st, key) {
   var d = st[key] || {};
