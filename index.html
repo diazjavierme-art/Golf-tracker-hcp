@@ -852,7 +852,6 @@ const MENU = {
 // Semana del 28 de diciembre de 2026: el lunes, bacalao al pil pil ya preparado
 if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil',e:'Ensalada de iceberg y tomate',d:'Plato preparado. Escurre la salsa, que es casi todo aceite, y aliña la ensalada solo con vinagre. Las calorías son una estimación: mira el envase.',i:{bacalao:200,aceite:30,lechuga:60,tomate:100,fruta:150}};
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
-const EX_COOL = { t:'Bici suave', min:4, ex:[ {n:'Bici suave',q:'4 min',d:'Para bajar pulsaciones. Si vas justo de tiempo, quita esto y no el abdomen.'} ] };
 const EX_GOLF = { min:13, ex:[
   {n:'Libro abierto',q:'8 por lado, 2 min',d:'Tumbado de lado, rodillas dobladas y juntas. Abre el brazo de arriba y gira solo el pecho; las rodillas no se separan del suelo.'},
   {n:'Flexor de cadera',q:'2 × 30 s por lado',d:'Una rodilla en la esterilla. Aprieta el glúteo de atrás y avanza la pelvis unos centímetros, sin arquear la espalda.'},
@@ -863,34 +862,32 @@ const EX_GOLF = { min:13, ex:[
   {n:'Respiración boca arriba',q:'1 min',d:'Rodillas dobladas, manos en las costillas. Suelta el aire despacio.'},
   {n:'Giro de cadera en zancada corta',q:'10 por lado, lentas',d:'Un pie delante y el otro atrás, de puntillas, con una mano en la silla. Gira la cadera sobre la pierna de delante; el pecho gira con ella, en bloque. Espalda recta y sin peso.'},
   {n:'Equilibrio con balanceo de pierna',q:'10 por pierna, lentas',d:'De pie sobre una pierna, con una mano en la silla. Lleva la otra adelante y atrás, con recorrido corto y el tronco erguido. Si notas tirón hacia la pierna, acorta.'} ] };
-const FZA_A = { n:'Fuerza A', min:40, blocks:[ EX_WARM,
-  { t:'Fuerza', min:23, rounds:1, ex:[
+const FZA_A = { n:'Fuerza A', min:29, blocks:[ EX_WARM,
+  { t:'Fuerza', min:18, rounds:1, ex:[
     {n:'Sentadilla a una silla',q:'10 repeticiones',d:'Baja hasta rozar el asiento con la espalda recta. Al principio, sin peso.'},
     {n:'Remo con banda, sentado',q:'12 repeticiones',d:'Haz un nudo en la banda y déjalo al otro lado de una puerta cerrada, en el lado de las bisagras y a la altura del pecho. Siéntate en una silla de frente y tira hacia las costillas, sin echarte atrás. Sin puerta: remo con mancuerna de 5 kg, con la otra mano apoyada en la silla y la espalda recta.'},
     {n:'Curl de bíceps sentado',q:'12 repeticiones, 3 o 5 kg',d:'Espalda apoyada, codos quietos. Baja en 3 segundos.'},
     {n:'Press de pecho con banda, sentado',q:'12 repeticiones',d:'Banda por detrás del respaldo. Empuja al frente sin despegar la espalda.'} ] },
-  { t:'Abdomen y lumbar', min:8, r:2, ex:[
+  { t:'Abdomen y lumbar', min:6, r:2, ex:[
     {n:'Bicho muerto',q:'8 por lado',d:'Boca arriba, estira brazo y pierna contrarios. La lumbar no se despega del suelo.'},
-    {n:'Plancha lateral con rodillas',q:'20 s por lado',d:'Codo bajo el hombro y rodillas apoyadas. Cadera alta.'} ] },
-  EX_COOL ] };
-const FZA_B = { n:'Fuerza B', min:41, blocks:[ EX_WARM,
-  { t:'Fuerza', min:28, rounds:1, ex:[
+    {n:'Plancha lateral con rodillas',q:'20 s por lado',d:'Codo bajo el hombro y rodillas apoyadas. Cadera alta.'} ] } ] };
+const FZA_B = { n:'Fuerza B', min:31, blocks:[ EX_WARM,
+  { t:'Fuerza', min:22, rounds:1, ex:[
     {n:'Flexiones en la pared',q:'10 repeticiones',d:'Cuerpo en línea, codos a 45°. Cuanto más lejos los pies, más cuesta.'},
     {n:'Tríceps con banda',q:'12 repeticiones',d:'El mismo nudo, por encima de la puerta cerrada. Codos pegados al cuerpo; estira los brazos hacia abajo.'},
     {n:'Elevaciones laterales sentado',q:'10 repeticiones, 3 kg',d:'Sube solo hasta la altura del hombro. Si molesta el derecho, sáltatelo.'},
     {n:'Apertura de banda al pecho',q:'12 repeticiones',d:'Brazos al frente; abre juntando los omóplatos.'},
     {n:'Subida a un escalón bajo',q:'8 por pierna',d:'Empuja con el talón y baja despacio.'} ] },
   { t:'Abdomen y lumbar', min:4, r:2, ex:[
-    {n:'Perro-pájaro',q:'8 por lado',d:'A cuatro patas, estira brazo y pierna contrarios sin mover la cadera.'} ] },
-  EX_COOL ] };
+    {n:'Perro-pájaro',q:'8 por lado',d:'A cuatro patas, estira brazo y pierna contrarios sin mover la cadera.'} ] } ] };
 const WORK = { 1:FZA_A, 4:FZA_A, 6:FZA_B,
-  5:{ n:'Bici', min:45, blocks:[ { t:'Bici', min:45, ex:[
-    {n:'Suave',q:'5 min',d:'Tronco erguido.'}, {n:'Ritmo de conversación',q:'35 min',d:'Debes poder hablar. Levántate del sillín un momento cada 15 min.'}, {n:'Vuelta a la calma',q:'5 min',d:'Sin resistencia.'} ] } ] },
+  5:{ n:'Bici', min:32, blocks:[ { t:'Bici', min:32, ex:[
+    {n:'Suave',q:'5 min',d:'Tronco erguido.'}, {n:'Ritmo de conversación',q:'22 min',d:'Debes poder hablar. Levántate del sillín un momento a mitad.'}, {n:'Vuelta a la calma',q:'5 min',d:'Sin resistencia.'} ] } ] },
   3:{ n:'Sesión con tu entrenador', min:0, note:'Además del entrenador, solo el fisio con estiramientos.', blocks:[] },
   2:{ n:'Día suave', min:0, note:'Hoy no toca fuerza. Camina 20 o 30 minutos y termina con el fisio y los estiramientos.', blocks:[ { t:'Movimiento', min:30, ex:[ {n:'Caminar',q:'20 a 30 min',d:'A paso vivo, terreno llano.'} ] } ] },
   0:{ n:'Descanso', min:0, note:'El músculo crece descansando. Hoy, solo el fisio con estiramientos.', blocks:[] } };
 // Rutina única de fisio y golf: f = ejercicio del fisio, g = estiramiento de golf. El costado va una sola vez.
-const RUTINA = ['f0','g0','f2','f4','f5','f6','f7','g7','g8','f1','f3','g1','g2','g3','g4','g5','g6'];
+const RUTINA = ['f0','g0','f2','f4','f5','f6','f7','g7','f1','f3','g1','g2'];
 
 // ══════════════════════════════════════════════════════════
 // STATE
@@ -1383,7 +1380,7 @@ function renderHoy() {
   document.getElementById('home-date').textContent = keyDate(k).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}) + (selKey ? '' : ', hoy');
   var falta = p.exT - p.ex;
   document.getElementById('hoy-plan').innerHTML =
-    '<section class="job"><h2>'+w.n+'</h2><p>'+(w.note || w.min+' minutos, y 35 más de fisio y estiramientos de golf para terminar.')+'</p>'+ring(p.pct, 40, 92, Math.round(p.pct*100)+'%')+
+    '<section class="job"><h2>'+w.n+'</h2><p>'+(w.note || w.min+' minutos, y 27 más de fisio y estiramientos de golf para terminar.')+'</p>'+ring(p.pct, 40, 92, Math.round(p.pct*100)+'%')+
       (p.exT ? '<button class="btn pri" onclick="openPlan()">'+(falta===0?'Ver la sesión completada':p.ex?'Seguir':'Empezar')+'</button>' : '')+
     '</section>'+
     '<section class="blk"><div class="hd"><h2>Menú</h2><button class="lk" onclick="navigate(\'food\')">Ver cantidades</button></div><div class="rows">'+
@@ -1398,7 +1395,7 @@ function setRounds(n) { try { localStorage.setItem('j_rounds', n); } catch(e) {}
 
 function renderFit() {
   var k = selected(), dow = selDow(), d = planDay(k), w = WORK[dow], p = progress(k), fuerza = w.blocks.some(function(b){ return b.rounds; });
-  var html = '<div data-strip>'+weekStrip()+'</div><section class="job"><h2>'+w.n+'</h2><p>'+(w.note || (w.min+35)+' minutos con el fisio. Llevas '+p.ex+' de '+p.exT+' ejercicios.')+'</p>'+(p.exT?ring(p.ex/p.exT, 40, 92, p.ex+'/'+p.exT):'')+'</section>';
+  var html = '<div data-strip>'+weekStrip()+'</div><section class="job"><h2>'+w.n+'</h2><p>'+(w.note || (w.min+27)+' minutos con el fisio. Llevas '+p.ex+' de '+p.exT+' ejercicios.')+'</p>'+(p.exT?ring(p.ex/p.exT, 40, 92, p.ex+'/'+p.exT):'')+'</section>';
   if (fuerza) html += '<section class="blk"><div class="hd"><h2>Vueltas de fuerza</h2><div class="seg" role="group" aria-label="Vueltas">'+[2,3].map(function(n){ return '<button class="'+(rounds()===n?'on':'')+'" aria-pressed="'+(rounds()===n)+'" onclick="setRounds('+n+')">'+n+'</button>'; }).join('')+'</div></div><p class="sm">Primera semana, 2. Pasa a 3 si al día siguiente no tienes más dolor de espalda ni molestias en la pierna.</p></section>';
   html += w.blocks.map(function(b,bi){
     var r = b.rounds ? rounds() : b.r;
@@ -1416,12 +1413,12 @@ function rutinaOn(id, k) { return id[0]==='f' ? !!fisioDay(fisioLoad(), k).m.ex[
 function rutinaN(k) { return RUTINA.filter(function(id){ return rutinaOn(id, k); }).length; }
 function rutinaBlock(k) {
   var n = rutinaN(k), done = n === RUTINA.length;
-  return '<section class="blk"><div class="hd"><h2>Fisio y estiramientos de golf</h2><span>35 min</span></div><div class="rows">'+
+  return '<section class="blk"><div class="hd"><h2>Fisio y estiramientos de golf</h2><span>27 min</span></div><div class="rows">'+
     RUTINA.map(function(id){ var i = +id.slice(1), f = id[0]==='f', e = f ? FISIO_EX[i] : EX_GOLF.ex[i], on = rutinaOn(id, k);
       return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="'+(f?'toggleFisio(\'m\','+i+')':'toggleEx(\''+id+'\')')+'"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+(f?e.nombre:e.n)+'</strong><b>'+(f?e.dosis:e.q)+'</b><em>'+(f?e.desc:e.d)+'</em></span></button>'; }).join('')+
     '</div><button class="btn" onclick="rutinaAll('+(done?0:1)+')">'+(done?'Desmarcar todo':'Marcar todo')+'</button></section>';
 }
-function rutinaAll(v) { var k = selected(), d = planDay(k); EX_GOLF.ex.forEach(function(_,i){ d.ex['g'+i] = v; }); planSave(k, d); fisioAll('m', v); }
+function rutinaAll(v) { var k = selected(), d = planDay(k); RUTINA.forEach(function(id){ if (id[0]==='g') d.ex[id] = v; }); planSave(k, d); fisioAll('m', v); }
 function fisioWrite(sk, fn) {
   var st = fisioLoad(), k = selected(), day = fisioDay(st, k), ses = day[sk], was = fisioSesDone(ses);
   fn(ses); fisioStamp(ses); if (k !== fisioKey()) delete ses.at; st[k] = day; fisioSave(st); renderPlan(); renderHomeFisio();
@@ -1850,7 +1847,7 @@ function renderReport() {
         [
           {icon:'', label:'Golf', val:'2 días/sem · 1h · Putting, juego corto, hierros'},
           {icon:'', label:'Fisio', val:FISIO_EX.length+' ejercicios al día, con estiramientos de golf · Estado de la lesión mañana y noche'},
-          {icon:'', label:'Físico', val:'4 sesiones en casa por semana, unos 75 min con fisio y estiramientos de golf'},
+          {icon:'', label:'Físico', val:'4 sesiones en casa por semana, máximo 1 hora con fisio y estiramientos de golf'},
           {icon:'', label:'Objetivo', val:'Bajar de HCP 12 a HCP '+obj.toFixed(1)}
         ].map(function(row){
           return '<div style="display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:11px 14px">'+
