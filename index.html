@@ -853,16 +853,15 @@ const MENU = {
 if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil',e:'Ensalada de iceberg y tomate',d:'Plato preparado. Escurre la salsa, que es casi todo aceite, y aliña la ensalada solo con vinagre. Las calorías son una estimación: mira el envase.',i:{bacalao:200,aceite:30,lechuga:60,tomate:100,fruta:150}};
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_COOL = { t:'Bici suave', min:4, ex:[ {n:'Bici suave',q:'4 min',d:'Para bajar pulsaciones. Si vas justo de tiempo, quita esto y no el abdomen.'} ] };
-const EX_GOLF = { t:'Estiramientos de golf', min:15, ex:[
+const EX_GOLF = { min:13, ex:[
   {n:'Libro abierto',q:'8 por lado, 2 min',d:'Tumbado de lado, rodillas dobladas y juntas. Abre el brazo de arriba y gira solo el pecho; las rodillas no se separan del suelo.'},
   {n:'Flexor de cadera',q:'2 × 30 s por lado',d:'Una rodilla en la esterilla. Aprieta el glúteo de atrás y avanza la pelvis unos centímetros, sin arquear la espalda.'},
   {n:'Glúteo en figura de 4',q:'2 × 30 s por lado',d:'Boca arriba, tobillo sobre la rodilla contraria. Acerca el muslo con las manos. Si notas tirón hacia la pierna, afloja.'},
-  {n:'Dorsal y costado',q:'2 × 30 s por lado',d:'Manos apoyadas en el respaldo de una silla, cadera atrás y espalda larga. Lleva el peso hacia un lado.'},
   {n:'Pecho en el marco de la puerta',q:'2 × 30 s por lado',d:'Antebrazo apoyado, codo algo por debajo del hombro. Gira el cuerpo despacio hacia el otro lado.'},
   {n:'Hombro cruzado',q:'2 × 30 s por lado',d:'Brazo cruzado al pecho, ayuda con el otro. Muy suave en el derecho.'},
   {n:'Muñeca y antebrazo',q:'2 × 30 s por lado',d:'Brazo estirado: palma hacia arriba y luego hacia abajo, tirando suave de los dedos.'},
   {n:'Respiración boca arriba',q:'1 min',d:'Rodillas dobladas, manos en las costillas. Suelta el aire despacio.'} ] };
-const FZA_A = { n:'Fuerza A', min:55, blocks:[ EX_WARM,
+const FZA_A = { n:'Fuerza A', min:40, blocks:[ EX_WARM,
   { t:'Fuerza', min:23, rounds:1, ex:[
     {n:'Sentadilla a una silla',q:'10 repeticiones',d:'Baja hasta rozar el asiento con la espalda recta. Al principio, sin peso.'},
     {n:'Remo con banda, sentado',q:'12 repeticiones',d:'Haz un nudo en la banda y déjalo al otro lado de una puerta cerrada, en el lado de las bisagras y a la altura del pecho. Siéntate en una silla de frente y tira hacia las costillas, sin echarte atrás. Sin puerta: remo con mancuerna de 5 kg, con la otra mano apoyada en la silla y la espalda recta.'},
@@ -871,8 +870,8 @@ const FZA_A = { n:'Fuerza A', min:55, blocks:[ EX_WARM,
   { t:'Abdomen y lumbar', min:8, r:2, ex:[
     {n:'Bicho muerto',q:'8 por lado',d:'Boca arriba, estira brazo y pierna contrarios. La lumbar no se despega del suelo.'},
     {n:'Plancha lateral con rodillas',q:'20 s por lado',d:'Codo bajo el hombro y rodillas apoyadas. Cadera alta.'} ] },
-  EX_COOL, EX_GOLF ] };
-const FZA_B = { n:'Fuerza B', min:56, blocks:[ EX_WARM,
+  EX_COOL ] };
+const FZA_B = { n:'Fuerza B', min:41, blocks:[ EX_WARM,
   { t:'Fuerza', min:28, rounds:1, ex:[
     {n:'Flexiones en la pared',q:'10 repeticiones',d:'Cuerpo en línea, codos a 45°. Cuanto más lejos los pies, más cuesta.'},
     {n:'Tríceps con banda',q:'12 repeticiones',d:'El mismo nudo, por encima de la puerta cerrada. Codos pegados al cuerpo; estira los brazos hacia abajo.'},
@@ -881,13 +880,15 @@ const FZA_B = { n:'Fuerza B', min:56, blocks:[ EX_WARM,
     {n:'Subida a un escalón bajo',q:'8 por pierna',d:'Empuja con el talón y baja despacio.'} ] },
   { t:'Abdomen y lumbar', min:4, r:2, ex:[
     {n:'Perro-pájaro',q:'8 por lado',d:'A cuatro patas, estira brazo y pierna contrarios sin mover la cadera.'} ] },
-  EX_COOL, EX_GOLF ] };
+  EX_COOL ] };
 const WORK = { 1:FZA_A, 4:FZA_A, 6:FZA_B,
-  5:{ n:'Bici', min:60, blocks:[ { t:'Bici', min:45, ex:[
-    {n:'Suave',q:'5 min',d:'Tronco erguido.'}, {n:'Ritmo de conversación',q:'35 min',d:'Debes poder hablar. Levántate del sillín un momento cada 15 min.'}, {n:'Vuelta a la calma',q:'5 min',d:'Sin resistencia.'} ] }, EX_GOLF ] },
-  3:{ n:'Sesión con tu entrenador', min:0, note:'Además del entrenador, haz el fisio de mañana y tarde. Si te apetece, haz los estiramientos de golf al terminar.', blocks:[ EX_GOLF ] },
-  2:{ n:'Día suave', min:0, note:'Hoy no toca fuerza. Haz el fisio y camina 20 o 30 minutos.', blocks:[ { t:'Movimiento', min:30, ex:[ {n:'Caminar',q:'20 a 30 min',d:'A paso vivo, terreno llano.'} ] } ] },
-  0:{ n:'Descanso', min:0, note:'El músculo crece descansando. Hoy, solo el fisio de mañana y tarde.', blocks:[] } };
+  5:{ n:'Bici', min:45, blocks:[ { t:'Bici', min:45, ex:[
+    {n:'Suave',q:'5 min',d:'Tronco erguido.'}, {n:'Ritmo de conversación',q:'35 min',d:'Debes poder hablar. Levántate del sillín un momento cada 15 min.'}, {n:'Vuelta a la calma',q:'5 min',d:'Sin resistencia.'} ] } ] },
+  3:{ n:'Sesión con tu entrenador', min:0, note:'Además del entrenador, solo el fisio con estiramientos.', blocks:[] },
+  2:{ n:'Día suave', min:0, note:'Hoy no toca fuerza. Camina 20 o 30 minutos y termina con el fisio y los estiramientos.', blocks:[ { t:'Movimiento', min:30, ex:[ {n:'Caminar',q:'20 a 30 min',d:'A paso vivo, terreno llano.'} ] } ] },
+  0:{ n:'Descanso', min:0, note:'El músculo crece descansando. Hoy, solo el fisio con estiramientos.', blocks:[] } };
+// Rutina única de fisio y golf: f = ejercicio del fisio, g = estiramiento de golf. El costado va una sola vez.
+const RUTINA = ['f0','g0','f2','f4','f5','f6','f7','f1','f3','g1','g2','g3','g4','g5','g6'];
 
 // ══════════════════════════════════════════════════════════
 // STATE
@@ -1341,7 +1342,7 @@ function rounds() { return localStorage.getItem('j_rounds') === '3' ? 3 : 2; }
 function exIds(dow) { var o = []; WORK[dow].blocks.forEach(function(b,bi){ b.ex.forEach(function(_,i){ o.push(bi+'_'+i); }); }); return o; }
 function progress(k) {
   var dow = keyDate(k).getDay(), d = planDay(k), ids = exIds(dow), ms = MENU[dow];
-  var f = fisioDay(fisioLoad(), k), fn = FISIO_SES.reduce(function(n,s){ return n + f[s.k].ex.filter(Boolean).length; }, 0), fT = FISIO_EX.length*2;
+  var fn = rutinaN(k), fT = RUTINA.length;
   var a = ids.filter(function(i){ return d.ex[i]; }).length + fn, b = ms.filter(function(_,i){ return d.m[i]; }).length;
   return { ex:a, exT:ids.length+fT, m:b, mT:ms.length, pct:(a+b)/(ids.length+fT+ms.length) };
 }
@@ -1380,7 +1381,7 @@ function renderHoy() {
   document.getElementById('home-date').textContent = keyDate(k).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}) + (selKey ? '' : ', hoy');
   var falta = p.exT - p.ex;
   document.getElementById('hoy-plan').innerHTML =
-    '<section class="job"><h2>'+w.n+'</h2><p>'+(w.note || w.min+' minutos, con 15 de estiramientos de golf al final. Aparte, el fisio de mañana y tarde.')+'</p>'+ring(p.pct, 40, 92, Math.round(p.pct*100)+'%')+
+    '<section class="job"><h2>'+w.n+'</h2><p>'+(w.note || w.min+' minutos, y 30 más de fisio y estiramientos de golf para terminar.')+'</p>'+ring(p.pct, 40, 92, Math.round(p.pct*100)+'%')+
       (p.exT ? '<button class="btn pri" onclick="openPlan()">'+(falta===0?'Ver la sesión completada':p.ex?'Seguir':'Empezar')+'</button>' : '')+
     '</section>'+
     '<section class="blk"><div class="hd"><h2>Menú</h2><button class="lk" onclick="navigate(\'food\')">Ver cantidades</button></div><div class="rows">'+
@@ -1395,32 +1396,34 @@ function setRounds(n) { try { localStorage.setItem('j_rounds', n); } catch(e) {}
 
 function renderFit() {
   var k = selected(), dow = selDow(), d = planDay(k), w = WORK[dow], p = progress(k), fuerza = w.blocks.some(function(b){ return b.rounds; });
-  var html = '<div data-strip>'+weekStrip()+'</div><section class="job"><h2>'+w.n+'</h2><p>'+(w.note || w.min+' minutos. Llevas '+p.ex+' de '+p.exT+' ejercicios.')+'</p>'+(p.exT?ring(p.ex/p.exT, 40, 92, p.ex+'/'+p.exT):'')+'</section>';
+  var html = '<div data-strip>'+weekStrip()+'</div><section class="job"><h2>'+w.n+'</h2><p>'+(w.note || (w.min+30)+' minutos con el fisio. Llevas '+p.ex+' de '+p.exT+' ejercicios.')+'</p>'+(p.exT?ring(p.ex/p.exT, 40, 92, p.ex+'/'+p.exT):'')+'</section>';
   if (fuerza) html += '<section class="blk"><div class="hd"><h2>Vueltas de fuerza</h2><div class="seg" role="group" aria-label="Vueltas">'+[2,3].map(function(n){ return '<button class="'+(rounds()===n?'on':'')+'" aria-pressed="'+(rounds()===n)+'" onclick="setRounds('+n+')">'+n+'</button>'; }).join('')+'</div></div><p class="sm">Primera semana, 2. Pasa a 3 si al día siguiente no tienes más dolor de espalda ni molestias en la pierna.</p></section>';
-  html += fisioBlock('m', k);
   html += w.blocks.map(function(b,bi){
     var r = b.rounds ? rounds() : b.r;
     return '<section class="blk"><div class="hd"><h2>'+b.t+'</h2><span>'+b.min+' min'+(r?', '+r+' vueltas':'')+'</span></div><div class="rows">'+
       b.ex.map(function(e,i){ var id = bi+'_'+i, on = !!d.ex[id];
         return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleEx(\''+id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+e.n+'</strong><b>'+e.q+'</b><em>'+e.d+'</em></span></button>'; }).join('')+'</div></section>';
   }).join('');
-  html += fisioBlock('t', k);
+  html += rutinaBlock(k);
   html += '<p class="stop">Para si el dolor baja por la pierna o va a más, y coméntaselo al fisio. Si notas pérdida de fuerza en la pierna, la zona genital dormida o problemas nuevos para orinar, ve a urgencias.</p>';
   document.getElementById('fit-container').innerHTML = html;
 }
 
-// ── Fisio dentro del plan (mismos registros que lee el informe para el fisio) ──
-function fisioBlock(sk, k) {
-  var ses = fisioDay(fisioLoad(), k)[sk], done = fisioSesDone(ses), n = ses.ex.filter(Boolean).length;
-  return '<section class="blk"><div class="hd"><h2>Fisio, '+(sk==='m'?'mañana':'tarde')+'</h2><span>'+(done&&ses.at?'Hecho a las '+ses.at:n+' de '+FISIO_EX.length)+'</span></div><div class="rows">'+
-    FISIO_EX.map(function(e,i){ var on = !!ses.ex[i];
-      return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleFisio(\''+sk+'\','+i+')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+e.nombre+'</strong><b>'+e.dosis+'</b><em>'+e.desc+'</em></span></button>'; }).join('')+
-    '</div><button class="btn" onclick="fisioAll(\''+sk+'\','+(done?0:1)+')">'+(done?'Desmarcar todo':'Marcar todo')+'</button></section>';
+// ── Fisio y golf en una sola rutina (los del fisio alimentan el informe para el fisio) ──
+function rutinaOn(id, k) { return id[0]==='f' ? !!fisioDay(fisioLoad(), k).m.ex[+id.slice(1)] : !!planDay(k).ex[id]; }
+function rutinaN(k) { return RUTINA.filter(function(id){ return rutinaOn(id, k); }).length; }
+function rutinaBlock(k) {
+  var n = rutinaN(k), done = n === RUTINA.length;
+  return '<section class="blk"><div class="hd"><h2>Fisio y estiramientos de golf</h2><span>30 min</span></div><div class="rows">'+
+    RUTINA.map(function(id){ var i = +id.slice(1), f = id[0]==='f', e = f ? FISIO_EX[i] : EX_GOLF.ex[i], on = rutinaOn(id, k);
+      return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="'+(f?'toggleFisio(\'m\','+i+')':'toggleEx(\''+id+'\')')+'"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+(f?e.nombre:e.n)+'</strong><b>'+(f?e.dosis:e.q)+'</b><em>'+(f?e.desc:e.d)+'</em></span></button>'; }).join('')+
+    '</div><button class="btn" onclick="rutinaAll('+(done?0:1)+')">'+(done?'Desmarcar todo':'Marcar todo')+'</button></section>';
 }
+function rutinaAll(v) { var k = selected(), d = planDay(k); EX_GOLF.ex.forEach(function(_,i){ d.ex['g'+i] = v; }); planSave(k, d); fisioAll('m', v); }
 function fisioWrite(sk, fn) {
   var st = fisioLoad(), k = selected(), day = fisioDay(st, k), ses = day[sk], was = fisioSesDone(ses);
   fn(ses); fisioStamp(ses); if (k !== fisioKey()) delete ses.at; st[k] = day; fisioSave(st); renderPlan(); renderHomeFisio();
-  if (!was && fisioSesDone(ses)) showToast(fisioCount(st,k)===2 ? 'Fisio del día completo' : 'Sesión de fisio hecha');
+  if (!was && fisioSesDone(ses)) showToast('Ejercicios del fisio hechos');
 }
 function toggleFisio(sk, i) { fisioWrite(sk, function(s){ s.ex[i] = s.ex[i] ? 0 : 1; }); }
 function fisioAll(sk, v) { fisioWrite(sk, function(s){ s.ex = FISIO_EX.map(function(){ return v; }); }); }
@@ -1479,7 +1482,7 @@ function copiarListaCompra() {
 function shopState(wk) { var g = jget('j_shop', {}); if (g.w !== wk) { g = {w:wk}; if (wk === '2026-12-28') ['aceite','griego','espada','aguacate','avena'].forEach(function(f){ g[f] = 1; }); } return g; }
 
 // ══════════════════════════════════════════════════════════
-// FISIO · ejercicios del fisio, 2 veces al día
+// FISIO · ejercicios del fisio, una vez al día
 // ══════════════════════════════════════════════════════════
 var FISIO_EX = [
   { id:'gato', nombre:'Gato-camello', dosis:'10 repeticiones lentas',
@@ -1507,7 +1510,8 @@ var FISIO_EX = [
     desc:'En cuadrupedia, abre una rodilla hacia el lado (doblada a 90°) sin girar el tronco.',
     pasos:['Empieza en cuadrupedia, espalda neutra.','Abre la rodilla hacia el lado hasta la altura de la cadera.','El peso no se va al otro lado ni gira el tronco.','Baja controlando; haz todas y cambia de pierna.'] }
 ];
-var FISIO_SES = [ {k:'m', t:'Mañana', s:'1ª sesión del día'}, {k:'t', t:'Tarde', s:'2ª sesión del día'} ];
+var FISIO_SES = [ {k:'m'} ];
+function fisioBest(d) { return d && fisioSesDone(d.t) && !fisioSesDone(d.m) ? d.t : d && (fisioSesAny(d.m) || !d.t ? d.m : d.t); }
 var currentFitTab = 'plan';
 
 
@@ -1525,17 +1529,17 @@ function fisioDay(st, key) {
 // Los días antiguos se valoran con los ejercicios que había entonces (longitud guardada)
 function fisioSesDone(ses) { return !!(ses && ses.ex && ses.ex.length && ses.ex.every(function(v){ return v; })); }
 function fisioSesAny(ses) { return ses && ses.ex && ses.ex.some(function(v){return v;}); }
-function fisioCount(st, key) { var d=st[key]; if(!d) return 0; return FISIO_SES.filter(function(s){ return fisioSesDone(d[s.k]); }).length; }
+function fisioCount(st, key) { var d=st[key]; if(!d) return 0; return fisioSesDone(fisioBest(d)) ? 1 : 0; }
 function fisioStreak(st) {
   var d = new Date(), n = 0;
-  if (fisioCount(st, fisioKey(d)) < 2) d.setDate(d.getDate()-1); // hoy aún en curso
-  while (fisioCount(st, fisioKey(d)) === 2) { n++; d.setDate(d.getDate()-1); }
+  if (fisioCount(st, fisioKey(d)) < 1) d.setDate(d.getDate()-1); // hoy aún en curso
+  while (fisioCount(st, fisioKey(d)) === 1) { n++; d.setDate(d.getDate()-1); }
   return n;
 }
 function fisioAdherence(st, days) {
   var done = 0, d = new Date();
   for (var i=0;i<days;i++) { done += fisioCount(st, fisioKey(d)); d.setDate(d.getDate()-1); }
-  return Math.round(done/(days*2)*100);
+  return Math.round(done/days*100);
 }
 
 function switchFitTab(tab) {
@@ -1554,7 +1558,7 @@ function renderFisio() {
   st[key] = day;
   var hoy = fisioCount(st, key);
   var html = '<div class="fs-sum">'+
-    '<div class="fs-kpi"><b>'+hoy+'/2</b><span>Hoy</span></div>'+
+    '<div class="fs-kpi"><b>'+hoy+'/1</b><span>Hoy</span></div>'+
     '<div class="fs-kpi"><b>'+fisioStreak(st)+'</b><span>Racha (días)</span></div>'+
     '<div class="fs-kpi"><b>'+fisioAdherence(st,14)+'%</b><span>Cumplim. 14 d</span></div>'+
   '</div>';
@@ -1566,7 +1570,7 @@ function renderFisio() {
   d.setDate(d.getDate()-13);
   for (var i=0;i<14;i++) {
     var k = fisioKey(d), dd = st[k] || {};
-    var dots = FISIO_SES.map(function(s){ var x=dd[s.k]; return '<i class="fs-dot'+(fisioSesDone(x)?' f':fisioSesAny(x)?' p':'')+'"></i>'; }).join('');
+    var dots = FISIO_SES.map(function(s){ var x=fisioBest(dd); return '<i class="fs-dot'+(fisioSesDone(x)?' f':fisioSesAny(x)?' p':'')+'"></i>'; }).join('');
     cells += '<div class="fs-day'+(k===key?' today':'')+'"><span>'+dn[d.getDay()]+' '+d.getDate()+'</span><div class="fs-dots">'+dots+'</div></div>';
     d.setDate(d.getDate()+1);
   }
@@ -1660,7 +1664,7 @@ function fisioActTxt(a) {
 // ── Informe para el fisio (WhatsApp) ──
 var fisioRepDays = 7;
 try { fisioRepDays = parseInt(localStorage.getItem('j_fisio_rep')||'7',10) || 7; } catch(e) {}
-function fisioFirstKey(st) { var ks=Object.keys(st).filter(function(k){ var d=st[k]; return d && (FISIO_SES.some(function(s){return fisioSesAny(d[s.k]);}) || (d.ev&&(d.ev.lev||d.ev.aco)) || d.nota || (d.act&&Object.keys(d.act).length)); }).sort(); return ks[0]; }
+function fisioFirstKey(st) { var ks=Object.keys(st).filter(function(k){ var d=st[k]; return d && (FISIO_SES.some(function(s){return fisioSesAny(fisioBest(d));}) || (d.ev&&(d.ev.lev||d.ev.aco)) || d.nota || (d.act&&Object.keys(d.act).length)); }).sort(); return ks[0]; }
 function fisioReportCard() {
   var tel=''; try { tel = localStorage.getItem('j_fisio_tel')||''; } catch(e) {}
   var opts=[[7,'7 días'],[14,'14 días'],[0,'Todo']];
@@ -1682,9 +1686,9 @@ function fisioReportText() {
   var actA={d:0,m:0}, actB={d:0,m:0}, rows=[], notas=[], ses=0, full=0, days=0, lev=[], aco=[];
   for (var d=new Date(start); fisioKey(d)<=fisioKey(today); d.setDate(d.getDate()+1)) {
     days++; var k=fisioKey(d), x=st[k]||{}, ev=x.ev||{};
-    var c=fisioCount(st,k); ses+=c; if(c===2) full++;
+    var c=fisioCount(st,k); ses+=c; 
     if (ev.lev) lev.push(ev.lev); if (ev.aco) aco.push(ev.aco);
-    var marks=FISIO_SES.map(function(s){ return fisioSesDone(x[s.k])?'✅':fisioSesAny(x[s.k])?'🟡':'❌'; }).join('');
+    var marks=FISIO_SES.map(function(s){ return fisioSesDone(fisioBest(x))?'✅':fisioSesAny(fisioBest(x))?'🟡':'❌'; }).join('');
     var at=fisioActTxt(x.act); var ac=x.act||{};
     if (ac.andar) { actA.d++; actA.m+=ac.andar; } if (ac.bici) { actB.d++; actB.m+=ac.bici; }
     rows.push(dn[d.getDay()]+' '+dd(d)+' · '+marks+' · 🌅 '+(ev.lev||'–')+' · 🌙 '+(ev.aco||'–')+(at?' · '+at:''));
@@ -1696,13 +1700,13 @@ function fisioReportText() {
   if (all.length>=4) { var h=Math.floor(all.length/2), a1=avg(all.slice(0,h)), a2=avg(all.slice(all.length-h)), df=a2-a1;
     trend = Math.abs(df)<0.5 ? 'estable' : (df>0?'mejorando (+':'empeorando (')+fisioFmt(df)+' pts)'; }
   var t='🩺 *Informe fisio · Javier*\n'+dd(start)+' – '+dd(today)+' ('+days+' días)\n\n'+
-    '*Ejercicios* (2 sesiones/día)\n'+ses+'/'+(days*2)+' sesiones ('+Math.round(ses/(days*2)*100)+'%) · '+full+' días completos\n\n'+
+    '*Ejercicios* (1 sesión al día)\n'+ses+' de '+days+' días ('+Math.round(ses/days*100)+'%)\n\n'+
     '*Estado de la lesión* (1 = muy mal · 10 = perfecto)\n'+
     'Media al levantarme: '+(avg(lev)!==null?fisioFmt(avg(lev)):'–')+'\n'+
     'Media al acostarme: '+(avg(aco)!==null?fisioFmt(avg(aco)):'–')+'\n'+
     (trend?'Tendencia: '+trend+'\n':'')+
     '\n*Actividad*\n🚶 Andar: '+actA.d+(actA.d===1?' día':' días')+(actA.m?' · '+actA.m+' min':'')+'\n🚴 Bici estática: '+actB.d+(actB.d===1?' día':' días')+(actB.m?' · '+actB.m+' min':'')+'\n'+
-    '\n*Día a día* (mañana/tarde · 🌅 levantarme · 🌙 acostarme · 🚶 andar · 🚴 bici)\n'+rows.join('\n')+
+    '\n*Día a día* (ejercicios · 🌅 levantarme · 🌙 acostarme · 🚶 andar · 🚴 bici)\n'+rows.join('\n')+
     (notas.length?'\n\n*Notas*\n'+notas.join('\n'):'')+
     '\n\nEjercicios: '+FISIO_EX.map(function(e){ return e.nombre.toLowerCase()+' ('+e.dosis+')'; }).join(', ')+'.';
   return t;
@@ -1843,8 +1847,8 @@ function renderReport() {
       '<div style="display:flex;flex-direction:column;gap:8px">'+
         [
           {icon:'', label:'Golf', val:'2 días/sem · 1h · Putting, juego corto, hierros'},
-          {icon:'', label:'Fisio', val:FISIO_EX.length+' ejercicios · 2 veces al día · Estado de la lesión mañana y noche'},
-          {icon:'', label:'Físico', val:'4 sesiones en casa por semana, 60 min con estiramientos de golf'},
+          {icon:'', label:'Fisio', val:FISIO_EX.length+' ejercicios al día, con estiramientos de golf · Estado de la lesión mañana y noche'},
+          {icon:'', label:'Físico', val:'4 sesiones en casa por semana, unos 70 min con fisio y estiramientos de golf'},
           {icon:'', label:'Objetivo', val:'Bajar de HCP 12 a HCP '+obj.toFixed(1)}
         ].map(function(row){
           return '<div style="display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:11px 14px">'+
