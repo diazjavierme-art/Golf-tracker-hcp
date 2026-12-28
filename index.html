@@ -822,10 +822,10 @@ const FOOD = {
   champi:{n:'Champiñones',k:24,p:3,c:'ver'}, zanahoria:{n:'Zanahoria',k:40,p:.9,c:'ver'}, rucula:{n:'Rúcula',k:25,p:2.6,c:'ver'},
   canonigo:{n:'Canónigos',k:21,p:2,c:'ver'}, escarola:{n:'Escarola',k:17,p:1.3,c:'ver'}, maiz:{n:'Maíz cocido',k:90,p:3,c:'ver'}, aceituna:{n:'Aceitunas',k:145,p:1,c:'bas'},
   fruta:{n:'Fruta (plátano, manzana, naranja)',k:62,p:.7,c:'fru'}, manzana:{n:'Manzana',k:52,p:.3,c:'fru'}, naranja:{n:'Naranja',k:47,p:.9,c:'fru'},
-  arandano:{n:'Arándanos',k:57,p:.7,c:'fru'}, granada:{n:'Granada',k:83,p:1.7,c:'fru'}, aguacate:{n:'Aguacate',k:160,p:2,c:'fru'}, nueces:{n:'Nueces',k:654,p:15,c:'bas'}, aceite:{n:'Aceite de oliva virgen extra',k:900,p:0,c:'bas'}
+  arandano:{n:'Arándanos',k:57,p:.7,c:'fru'}, granola:{n:'Granola de avena, dátil y cacao',k:391,p:10.7,c:'hid'}, granada:{n:'Granada',k:83,p:1.7,c:'fru'}, aguacate:{n:'Aguacate',k:160,p:2,c:'fru'}, nueces:{n:'Nueces',k:654,p:15,c:'bas'}, aceite:{n:'Aceite de oliva virgen extra',k:900,p:0,c:'bas'}
 };
 const FOOD_CAT = [['prot','Proteínas'],['lac','Lácteos'],['hid','Arroz, pasta, patata y legumbre'],['ver','Verduras'],['fru','Fruta'],['bas','Básicos']];
-const MERIENDA = { t:'Merienda', n:'Queso fresco batido con avena, arándanos, fruta y nueces', d:'Mézclalo todo en un bol. Canela al gusto, sin azúcar.', i:{batido:300,avena:50,arandano:30,fruta:120,nueces:25} };
+const MERIENDA = { t:'Merienda', n:'Queso fresco batido con avena, arándanos, fruta y nueces', d:'Mézclalo todo en un bol. Canela al gusto, sin azúcar. Puedes cambiar la avena por 50 g de granola, bajando las nueces a 15 g.', i:{batido:300,avena:50,arandano:30,fruta:120,nueces:25} };
 const MENU = {
   1:[ {t:'Comida',n:'Bacalao al horno con patata y pimientos',e:'Ensalada de tomate, cebolla y aceitunas',d:'Horno a 200 °C. Patata en rodajas y pimiento con aceite, 25-30 min. Pon encima el bacalao con ajo y perejil, 10-12 min más.',i:{bacalao:220,patata:400,pimiento:120,tomate:150,cebolla:40,aceituna:25,aceite:20,fruta:150}},
       MERIENDA,
@@ -851,6 +851,10 @@ const MENU = {
 };
 // Semana del 28 de diciembre de 2026: el lunes, bacalao al pil pil ya preparado
 if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil con piquillos',e:'Ensalada de iceberg y tomate',d:'El envase sin la salsa. Es una estimación: algo de aceite se queda en el pescado.',i:{pilpil:300,lechuga:60,tomate:100,fruta:150}};
+if (weekKeys()[0] === '2026-12-28') {
+  MENU[1][1] = {t:'Merienda',n:'Dos yogures griegos con granola, fruta y nueces',d:'Pesa la granola: 50 g. Es fácil servirse el doble.',i:{griego:2,granola:50,fruta:150,nueces:25}};
+  MENU[1][2] = Object.assign({}, MENU[1][2], {e:'Ensalada de iceberg, tomate y medio aguacate',i:Object.assign({}, MENU[1][2].i, {aguacate:80})});
+}
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_GOLF = { min:13, ex:[
   {n:'Libro abierto',q:'8 por lado, 2 min',d:'Tumbado de lado, rodillas dobladas y juntas. Abre el brazo de arriba y gira solo el pecho; las rodillas no se separan del suelo.'},
@@ -1478,7 +1482,7 @@ function copiarListaCompra() {
   else showToast('No se pudo copiar');
 }
 // Lo que ya hay en casa la primera semana sale marcado
-function shopState(wk) { var g = jget('j_shop', {}); if (g.w !== wk) { g = {w:wk}; if (wk === '2026-12-28') ['aceite','griego','espada','aguacate','avena','pilpil'].forEach(function(f){ g[f] = 1; }); } return g; }
+function shopState(wk) { var g = jget('j_shop', {}); if (g.w !== wk) { g = {w:wk}; if (wk === '2026-12-28') ['aceite','griego','espada','aguacate','avena','pilpil','granola'].forEach(function(f){ g[f] = 1; }); } return g; }
 
 // ══════════════════════════════════════════════════════════
 // FISIO · ejercicios del fisio, una vez al día
