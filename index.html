@@ -811,7 +811,7 @@ const DAYS = {
 const FOOD = {
   pollo:{n:'Pechuga de pollo',k:112,p:23,c:'prot'}, bacalao:{n:'Bacalao fresco o desalado',k:80,p:18,c:'prot'},
   espada:{n:'Pez espada',k:140,p:19.5,c:'prot'}, ternera:{n:'Ternera magra',k:135,p:21,c:'prot'},
-  pilpil:{n:'Bacalao al pil pil con piquillos (envase)',k:201,p:14,c:'prot'}, entrecot:{n:'Entrecot de vacuno (sin la grasa del borde)',k:180,p:21,c:'prot'},
+  pilpil:{n:'Bacalao al pil pil con piquillos, sin salsa',k:127,p:16.7,c:'prot'}, entrecot:{n:'Entrecot de vacuno (sin la grasa del borde)',k:180,p:21,c:'prot'},
   gambas:{n:'Gambas peladas',k:85,p:18,c:'prot'}, huevo:{n:'Huevos',u:1,k:75,p:6.5,c:'prot'},
   batido:{n:'Queso fresco batido 0 %',k:46,p:8,c:'lac'}, griego:{n:'Yogur griego natural',u:1,k:120,p:5.5,c:'lac'},
   arroz:{n:'Arroz integral',k:355,p:7.5,c:'hid',s:'en seco'}, pasta:{n:'Pasta integral',k:345,p:13,c:'hid',s:'en seco'},
@@ -850,7 +850,7 @@ const MENU = {
       {t:'Cena',n:'Crema de verduras y bacalao a la plancha',e:'Ensalada de canónigos, iceberg y naranja',d:'Crema sin nata, con calabacín, puerro, zanahoria y patata.',i:{calabacin:150,puerro:60,zanahoria:80,patata:150,bacalao:200,canonigo:35,lechuga:30,naranja:100,aceite:15}} ]
 };
 // Semana del 28 de diciembre de 2026: el lunes, bacalao al pil pil ya preparado
-if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil con piquillos',e:'Ensalada de iceberg y tomate',d:'El envase entero, con datos de la etiqueta. Lleva unos 54 g de aceite: aliña la ensalada solo con vinagre. Una vez abierto, consúmelo en 24 horas.',i:{pilpil:380,lechuga:60,tomate:100,fruta:150}};
+if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil con piquillos',e:'Ensalada de iceberg y tomate',d:'El envase sin la salsa. Es una estimación: algo de aceite se queda en el pescado.',i:{pilpil:300,lechuga:60,tomate:100,fruta:150}};
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_GOLF = { min:13, ex:[
   {n:'Libro abierto',q:'8 por lado, 2 min',d:'Tumbado de lado, rodillas dobladas y juntas. Abre el brazo de arriba y gira solo el pecho; las rodillas no se separan del suelo.'},
