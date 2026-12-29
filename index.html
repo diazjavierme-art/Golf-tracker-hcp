@@ -816,7 +816,8 @@ const DAYS = {
 const FOOD = {
   pollo:{n:'Pechuga de pollo',k:112,p:23,c:'prot'}, bacalao:{n:'Bacalao fresco o desalado',k:80,p:18,c:'prot'},
   espada:{n:'Pez espada',k:140,p:19.5,c:'prot'}, ternera:{n:'Ternera magra',k:135,p:21,c:'prot'},
-  pilpil:{n:'Bacalao al pil pil con piquillos, sin salsa',k:127,p:16.7,c:'prot'}, entrecot:{n:'Entrecot de vacuno (sin la grasa del borde)',k:180,p:21,c:'prot'},
+  pilpil:{n:'Bacalao al pil pil con piquillos, sin salsa',k:127,p:16.7,c:'prot'}, jamon:{n:'Jamón curado',k:240,p:30,c:'comido'}, caldo:{n:'Caldo de pollo casero',k:20,p:2,c:'comido'},
+  entrecot:{n:'Entrecot de vacuno (sin la grasa del borde)',k:180,p:21,c:'prot'},
   gambas:{n:'Gambas peladas',k:85,p:18,c:'prot'}, huevo:{n:'Huevos',u:1,k:75,p:6.5,c:'prot'},
   batido:{n:'Queso fresco batido 0 %',k:46,p:8,c:'lac'}, griego:{n:'Yogur griego natural',u:1,k:120,p:5.5,c:'lac'},
   arroz:{n:'Arroz integral',k:355,p:7.5,c:'hid',s:'en seco'}, pasta:{n:'Pasta integral',k:345,p:13,c:'hid',s:'en seco'},
@@ -858,7 +859,7 @@ const MENU = {
 if (weekKeys()[0] === '2026-12-28') MENU[1][0] = {t:'Comida',n:'Bacalao al pil pil con piquillos',e:'Ensalada de iceberg y tomate',d:'El envase sin la salsa. Es una estimación: algo de aceite se queda en el pescado.',i:{pilpil:300,lechuga:60,tomate:100,fruta:150}};
 if (weekKeys()[0] === '2026-12-28') {
   MENU[1][1] = {t:'Merienda',n:'Dos yogures griegos con granola, fruta y nueces',d:'Pesa la granola: 50 g. Es fácil servirse el doble.',i:{griego:2,granola:50,fruta:150,nueces:25}};
-  MENU[1][2] = Object.assign({}, MENU[1][2], {e:'Ensalada de iceberg, tomate y medio aguacate',i:Object.assign({}, MENU[1][2].i, {aguacate:80})});
+  MENU[1][2] = {t:'Cena',n:'Ensalada, caldo de pollo y jamón',d:'Lo que cenaste. Cantidades estimadas: un vaso de caldo casero y un plato de jamón de unos 80 g.',i:{jamon:80,caldo:250,lechuga:80,tomate:100,aceite:15}};
 }
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_GOLF = { min:13, ex:[
