@@ -861,6 +861,8 @@ if (weekKeys()[0] === '2026-12-28') {
   MENU[1][1] = {t:'Merienda',n:'Dos yogures griegos con granola, fruta y nueces',d:'Pesa la granola: 50 g. Es fácil servirse el doble.',i:{griego:2,granola:50,fruta:150,nueces:25}};
   MENU[1][2] = {t:'Cena',n:'Ensalada, caldo de pollo y jamón',d:'Lo que cenaste. Cantidades estimadas: un vaso de caldo casero y un plato de jamón de unos 80 g.',i:{jamon:80,caldo:250,lechuga:80,tomate:100,aceite:15}};
 }
+// Semana del 28 de diciembre de 2026: cena real del martes
+if (weekKeys()[0] === '2026-12-28') MENU[2][2] = {t:'Cena',n:'Crema de puerros con garbanzos y patatas asadas',d:'Lo que cenaste. Cantidades estimadas: un plato de crema con unos 120 g de garbanzos, unos 300 g de patata asada y dos cucharadas de aceite en total.',i:{puerro:200,garbanzo:120,patata:350,aceite:20}};
 const EX_WARM = { t:'Calentamiento', min:5, ex:[ {n:'Bici muy suave',q:'3 min',d:'Tronco erguido, sin resistencia.'}, {n:'Movilidad de cadera y hombros',q:'2 min',d:'Círculos amplios y lentos, de pie.'} ] };
 const EX_GOLF = { min:13, ex:[
   {n:'Libro abierto',q:'8 por lado, 2 min',d:'Tumbado de lado, rodillas dobladas y juntas. Abre el brazo de arriba y gira solo el pecho; las rodillas no se separan del suelo.'},
