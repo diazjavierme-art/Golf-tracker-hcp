@@ -367,6 +367,12 @@ button,[role=button]{touch-action:manipulation}
 .hcp-evo{display:block;width:100%;height:auto;overflow:visible}.hcp-evo polyline{fill:none;stroke:var(--soft);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .hcp-evo circle{fill:var(--soft)}.hcp-evo circle.u{fill:var(--go)}.hcp-evo text{font:500 10.5px var(--font);fill:var(--soft);font-variant-numeric:tabular-nums}.hcp-evo text.u{fill:var(--ink);font-weight:700;font-size:12px}
 .hcp-evo .o{stroke:var(--go);stroke-width:1.5;stroke-dasharray:4 4}.hcp-evo .ot{fill:var(--go);font-weight:600}.hcp-evo .f{font-size:11px}
+.sw-reg{display:grid;gap:10px;margin-top:10px;font-size:15px}.sw-h3{font-size:16px;font-weight:700;margin-top:18px}
+.sw-q{display:grid;gap:6px;margin-top:12px}.sw-q>label{font-size:14px;color:var(--soft)}
+.sw-q input[type=number],.sw-dist input{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:0 14px;font:600 18px var(--font);width:100%}
+.sw-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink)}.sw-chk input{width:22px;height:22px;accent-color:var(--go)}
+.sw-out{margin-top:10px;font-size:17px;font-weight:600}
+.sw-dist{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:10px;font-size:15px}
 </style>
 
 </head>
@@ -2368,6 +2374,29 @@ function swOpen(id) { swOpenId = swOpenId === id ? null : id; renderSwing(); }
 function swDone() { swSet(function(s){ s.wk[s.f] = s.wk[s.f] || {}; s.wk[s.f][s.s] = (s.wk[s.f][s.s] || 0) + 1; s.ck[s.f+'-'+s.s] = {}; }); showToast('Sesión apuntada'); }
 function swWeek() { swSet(function(s){ s.wk[s.f] = {}; }); showToast('Semana nueva'); }
 function swSos(i) { swSet(function(s){ s.sos = s.sos === i ? -1 : i; }); }
+var SW_APUNTA = [
+  ['Desde el tee:','apunta a donde tu bola mala siga en juego. Con tu fade, al borde izquierdo de la calle. Si a la derecha hay agua o fuera de límites, más a la izquierda todavía, o híbrido.'],
+  ['A green:','al centro del green, no a la bandera. A bandera solo con un wedge en la mano.'],
+  ['El palo:','el que llega al fondo del green con tu golpe normal. Casi todos los fallos se quedan cortos.'],
+  ['Peligro delante:','un palo más. Peligro detrás: el palo justo.'],
+  ['Approach:','elige el punto de bote, dos o tres pasos dentro del green, y mira ese punto.']
+];
+var SW_PALOS = [['w56','Wedge 56°'],['w52','Wedge 52°'],['w48','Wedge 48°'],['h9','Hierro 9'],['h8','Hierro 8'],['h7','Hierro 7'],['h6','Hierro 6'],['h5','Hierro 5'],['hib','Híbrido'],['m3','Madera 3']];
+function swDists(s) { return s.dist || {w48:90, h8:110, h6:130, h5:140}; }
+function swDist(id, val) { var s = swState(), d = swDists(s), n = parseInt(val, 10); if (n > 0) d[id] = n; else delete d[id]; s.dist = d; jset('j_swing', s); swPalo(); }
+function swFrio(on) { var s = swState(); s.frio = on ? 1 : 0; jset('j_swing', s); swPalo(); }
+function swPalo() {
+  var out = document.getElementById('sw-palo-out'), inp = document.getElementById('sw-m'); if (!out || !inp) return;
+  var m = parseInt(inp.value, 10), s = swState(), d = swDists(s);
+  if (!(m > 0)) { out.textContent = 'Escribe los metros.'; return; }
+  var L = SW_PALOS.filter(function(c){ return d[c[0]] > 0; }).map(function(c){ return {n:c[1], m:d[c[0]]}; }).sort(function(a,b){ return a.m - b.m; });
+  if (!L.length) { out.textContent = 'Apunta primero tus distancias aquí abajo.'; return; }
+  var need = m + 5, i = 0; while (i < L.length && L[i].m < need) i++;
+  if (s.frio) i++;
+  if (i >= L.length) { var top = L[L.length-1], faltan = SW_PALOS.some(function(c){ return !(d[c[0]] > 0) && SW_PALOS.map(function(x){ return x[1]; }).indexOf(c[1]) > SW_PALOS.map(function(x){ return x[1]; }).indexOf(top.n); });
+    out.textContent = faltan ? 'Más largo que tu '+top.n.toLowerCase()+' ('+top.m+' m). Coge el palo siguiente, y apunta abajo los metros de tu híbrido y tu madera para afinar.' : 'No llegas con ningún palo. Juega corto a tu distancia favorita de wedge.'; return; }
+  out.textContent = L[i].n+'. Tu media con él: '+L[i].m+' m. Cuento 5 metros más que la bandera para que te quedes en green y no corto'+(s.frio ? ', y un palo más por el frío o el viento' : '')+'.';
+}
 function swItems(s) { var p = SW.PLAN[s.f]; return s.s === 'campo' ? p.campo.map(function(t,i){ return {id:'c'+i, n:t}; }) : p[s.s].map(function(x){ var e = SW.EX[x[0]]; return {id:x[0], n:e.n, d:x[1], e:e}; }); }
 function swDet(e) {
   return '<div class="sw-det"><h3>Objetivo</h3><p>'+esc(e.obj)+'</p><h3>Cómo se hace</h3><ol>'+e.how.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol><h3>Cómo acabas</h3><p>'+esc(e.fin)+'</p>'+
@@ -2392,6 +2421,13 @@ function renderSwing() {
     '<section class="blk"><h2>Pasas de fase si</h2><p class="sm">'+esc(p.pasa)+'</p></section>'+
     '<section class="blk"><h2>En el campo me pasa esto</h2><div class="sw-chips" role="group" aria-label="Fallo en el campo">'+SW.SOS.map(function(x,i){ return '<button class="'+(i===s.sos?'on':'')+'" aria-pressed="'+(i===s.sos)+'" onclick="swSos('+i+')">'+esc(x[0])+'</button>'; }).join('')+'</div>'+
       '<p aria-live="polite">'+esc(s.sos>=0 ? SW.SOS[s.sos][1] : 'Toca lo que te está pasando y te digo el golpe siguiente. El swing no se arregla en mitad de una vuelta.')+'</p></section>'+
+    '<section class="blk"><h2>A dónde apunto</h2><div class="sw-reg">'+SW_APUNTA.map(function(x){ return '<p><strong>'+esc(x[0])+'</strong> '+esc(x[1])+'</p>'; }).join('')+'</div></section>'+
+    '<section class="blk"><h2>Qué palo cojo</h2><p class="sm">Pon los metros a la bandera y te digo el palo, con tus distancias de abajo.</p>'+
+      '<div class="sw-q"><label for="sw-m">Metros a bandera</label><input id="sw-m" type="number" inputmode="numeric" min="20" max="260" placeholder="140" oninput="swPalo()">'+
+      '<label class="sw-chk"><input id="sw-frio" type="checkbox"'+(s.frio?' checked':'')+' onchange="swFrio(this.checked)"> Hace frío o hay viento en contra</label></div>'+
+      '<p id="sw-palo-out" class="sw-out" aria-live="polite">Escribe los metros.</p>'+
+      '<h3 class="sw-h3">Mis distancias de vuelo</h3><p class="sm">Tu golpe normal, no el mejor. Rellénalas con el ejercicio de la tabla de distancias.</p><div class="sw-dist">'+
+      SW_PALOS.map(function(c){ var v = swDists(s)[c[0]]; return '<label for="sw-d-'+c[0]+'">'+c[1]+'</label><input id="sw-d-'+c[0]+'" type="number" inputmode="numeric" min="10" max="320" value="'+(v||'')+'" placeholder="m" onchange="swDist(\''+c[0]+'\',this.value)">'; }).join('')+'</div></section>'+
     '<section class="blk"><h2>Mis números</h2>'+SW.NUMS.map(function(x){ return '<div class="sw-n"><div><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+' → '+esc(x[2])+'</span></div><div class="sw-tr"><i style="width:'+x[3]+'%"></i><b style="left:calc('+x[4]+'% - 2px)"></b></div><div><span>'+esc(x[5])+'</span></div></div>'; }).join('')+
       '<p class="sm">Barra verde: dónde estás. Marca negra: objetivo. Los tres primeros se miden con vídeo; el resto, en cada vuelta.</p></section>';
 }
