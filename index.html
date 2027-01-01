@@ -2412,7 +2412,7 @@ var SW_APUNTA = [
   ['Peligro delante:','un palo más. Peligro detrás: el palo justo.'],
   ['Approach:','elige el punto de bote, dos o tres pasos dentro del green, y mira ese punto.']
 ];
-var SW_PALOS = [['w56','Wedge 56°'],['w52','Wedge 52°'],['w48','Wedge 48°'],['h9','Hierro 9'],['h8','Hierro 8'],['h7','Hierro 7'],['h6','Hierro 6'],['h5','Hierro 5'],['hib','Híbrido'],['m3','Madera 3']];
+var SW_PALOS = [['w56','Wedge 56°'],['w52','Wedge 52°'],['w48','Wedge 48°'],['p43','Pitch 43°'],['h9','Hierro 9'],['h8','Hierro 8'],['h7','Hierro 7'],['h6','Hierro 6'],['h5','Hierro 5'],['hib','Híbrido 4'],['hib3','Híbrido 3'],['m3','Madera 3'],['dr','Driver']];
 function swDists(s) { return s.dist || {w48:90, h8:110, h6:130, h5:140}; }
 function swDist(id, val) { var s = swState(), d = swDists(s), n = parseInt(val, 10); if (n > 0) d[id] = n; else delete d[id]; s.dist = d; jset('j_swing', s); swPalo(); }
 function swFrio(on) { var s = swState(); s.frio = on ? 1 : 0; jset('j_swing', s); swPalo(); }
@@ -2420,12 +2420,12 @@ function swPalo() {
   var out = document.getElementById('sw-palo-out'), inp = document.getElementById('sw-m'); if (!out || !inp) return;
   var m = parseInt(inp.value, 10), s = swState(), d = swDists(s);
   if (!(m > 0)) { out.textContent = 'Escribe los metros.'; return; }
-  var L = SW_PALOS.filter(function(c){ return d[c[0]] > 0; }).map(function(c){ return {n:c[1], m:d[c[0]]}; }).sort(function(a,b){ return a.m - b.m; });
+  var L = SW_PALOS.filter(function(c){ return c[0] !== 'dr' && d[c[0]] > 0; }).map(function(c){ return {n:c[1], m:d[c[0]]}; }).sort(function(a,b){ return a.m - b.m; });
   if (!L.length) { out.textContent = 'Apunta primero tus distancias aquí abajo.'; return; }
   var need = m + 5, i = 0; while (i < L.length && L[i].m < need) i++;
   if (s.frio) i++;
-  if (i >= L.length) { var top = L[L.length-1], faltan = SW_PALOS.some(function(c){ return !(d[c[0]] > 0) && SW_PALOS.map(function(x){ return x[1]; }).indexOf(c[1]) > SW_PALOS.map(function(x){ return x[1]; }).indexOf(top.n); });
-    out.textContent = faltan ? 'Más largo que tu '+top.n.toLowerCase()+' ('+top.m+' m). Coge el palo siguiente, y apunta abajo los metros de tu híbrido y tu madera para afinar.' : 'No llegas con ningún palo. Juega corto a tu distancia favorita de wedge.'; return; }
+  if (i >= L.length) { var top = L[L.length-1], faltan = SW_PALOS.some(function(c){ return c[0] !== 'dr' && !(d[c[0]] > 0) && SW_PALOS.map(function(x){ return x[1]; }).indexOf(c[1]) > SW_PALOS.map(function(x){ return x[1]; }).indexOf(top.n); });
+    out.textContent = faltan ? 'Más largo que tu '+top.n.toLowerCase()+' ('+top.m+' m). Coge el palo siguiente, y apunta abajo los metros de tus híbridos y tu madera para afinar.' : 'No llegas con ningún palo. Juega corto a tu distancia favorita de wedge.'; return; }
   out.textContent = L[i].n+'. Tu media con él: '+L[i].m+' m. Cuento 5 metros más que la bandera para que te quedes en green y no corto'+(s.frio ? ', y un palo más por el frío o el viento' : '')+'.';
 }
 function swItems(s) { var p = SW.PLAN[s.f]; return s.s === 'campo' ? p.campo.map(function(t,i){ return {id:'c'+i, n:t}; }) : p[s.s].map(function(x){ var e = SW.EX[x[0]]; return {id:x[0], n:e.n, d:x[1], e:e}; }); }
