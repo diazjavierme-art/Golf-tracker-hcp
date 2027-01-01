@@ -364,6 +364,9 @@ button,[role=button]{touch-action:manipulation}
 .sw-n{margin-top:14px}.sw-n>div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.sw-n span{color:var(--soft);font-variant-numeric:tabular-nums}
 .sw-tr{position:relative;height:8px;background:var(--fill);border-radius:99px;margin:6px 0 4px}.sw-tr i{position:absolute;inset:0 auto 0 0;background:var(--go);border-radius:99px}.sw-tr b{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:2px}
 #screen-swing .btn:disabled{opacity:.4;cursor:default}
+.hcp-evo{display:block;width:100%;height:auto;overflow:visible}.hcp-evo polyline{fill:none;stroke:var(--soft);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hcp-evo circle{fill:var(--soft)}.hcp-evo circle.u{fill:var(--go)}.hcp-evo text{font:500 10.5px var(--font);fill:var(--soft);font-variant-numeric:tabular-nums}.hcp-evo text.u{fill:var(--ink);font-weight:700;font-size:12px}
+.hcp-evo .o{stroke:var(--go);stroke-width:1.5;stroke-dasharray:4 4}.hcp-evo .ot{fill:var(--go);font-weight:600}.hcp-evo .f{font-size:11px}
 </style>
 
 </head>
@@ -417,7 +420,7 @@ button,[role=button]{touch-action:manipulation}
         </div>
       </div>
       <div class="hcp-mini" id="hcp-mini-wrap" style="display:none">
-        <div class="hcp-mini-label">Evolución</div>
+        <div class="hcp-mini-label">Evolución del hándicap · hacia abajo es mejor</div>
         <div class="hcp-mini-bars" id="hcp-mini-bars"></div>
       </div>
       <div class="hcp-actions">
@@ -1032,13 +1035,13 @@ function renderHCPCard() {
   var start = 12.0;
   var pct = start - obj > 0 ? Math.max(0, Math.min(100, Math.round(((start-hcp)/(start-obj))*100))) : 0;
   document.getElementById('hcp-progress-fill').style.width = pct + '%';
-  document.getElementById('hcp-progress-label').textContent = pct + '% · ' + (hcp-obj>0 ? 'Faltan '+(hcp-obj).toFixed(1) : '¡Objetivo!');
+  document.getElementById('hcp-progress-label').textContent = (hcp-obj>0 ? 'Te faltan '+(hcp-obj).toFixed(1).replace('.',',')+' puntos' : 'Objetivo conseguido');
   var trendEl = document.getElementById('hcp-trend');
   if (hist.length < 2) { trendEl.textContent = 'Sin cambios aún'; trendEl.className = 'hcp-trend'; }
   else {
     var diff = hcp - hist[0].hcp;
-    if (diff < 0) { trendEl.textContent = ''+Math.abs(diff).toFixed(1)+' pts mejorado'; trendEl.className = 'hcp-trend good'; }
-    else if (diff > 0) { trendEl.textContent = ''+diff.toFixed(1)+' pts subido'; trendEl.className = 'hcp-trend bad'; }
+    if (diff < 0) { trendEl.textContent = 'Has bajado '+Math.abs(diff).toFixed(1).replace('.',',')+' desde '+hist[0].hcp.toFixed(1).replace('.',','); trendEl.className = 'hcp-trend good'; }
+    else if (diff > 0) { trendEl.textContent = 'Has subido '+diff.toFixed(1).replace('.',',')+' desde '+hist[0].hcp.toFixed(1).replace('.',','); trendEl.className = 'hcp-trend bad'; }
     else { trendEl.textContent = '→ Sin cambios'; trendEl.className = 'hcp-trend'; }
   }
   var dateEl = document.getElementById('hcp-last-updated');
@@ -1052,15 +1055,17 @@ function renderHCPCard() {
   var bars = document.getElementById('hcp-mini-bars');
   if (hist.length >= 2) {
     wrap.style.display = 'block';
-    var vals = hist.slice(-10).map(function(h){ return h.hcp; });
-    var minV = Math.min.apply(null,vals), maxV = Math.max.apply(null,vals), range = maxV-minV||1;
-    bars.innerHTML = hist.slice(-10).map(function(h,i,arr){
-      var norm = 1-((h.hcp-minV)/range);
-      var ht = Math.max(5,Math.round(norm*22)+5);
-      var isLast = i===arr.length-1;
-      var col = isLast?'var(--greenl)':(h.hcp<=arr[0].hcp?'var(--green)':'var(--orange)');
-      return '<div class="hcp-mini-bar" style="background:'+col+';height:'+ht+'px;opacity:'+(isLast?1:.7)+'" title="'+h.hcp.toFixed(1)+'"></div>';
-    }).join('');
+    var pts = hist.slice(-10), vals = pts.map(function(h){ return h.hcp; });
+    var minV = Math.min(Math.min.apply(null,vals), obj), maxV = Math.max.apply(null,vals), range = maxV-minV||1;
+    var n = pts.length, X = function(i){ return n>1 ? 16+i*(288/(n-1)) : 160; }, Y = function(v){ return 24+(1-(v-minV)/range)*70; };
+    var num = function(v){ return v.toFixed(1).replace('.',','); }, fecha = function(h){ return new Date(h.date).toLocaleDateString('es-ES',{month:'short',year:'2-digit'}); };
+    bars.style.display = 'block'; bars.style.height = 'auto';
+    bars.innerHTML = '<svg class="hcp-evo" viewBox="0 0 320 122" role="img" aria-label="Evolución del hándicap: de '+num(vals[0])+' a '+num(vals[n-1])+'. Objetivo '+num(obj)+'.">'+
+      '<line class="o" x1="8" x2="312" y1="'+Y(obj)+'" y2="'+Y(obj)+'"/><text class="ot" x="312" y="'+(Y(obj)-5)+'" text-anchor="end">Objetivo '+num(obj)+'</text>'+
+      '<polyline points="'+pts.map(function(h,i){ return X(i)+','+Y(h.hcp); }).join(' ')+'"/>'+
+      pts.map(function(h,i){ var last = i===n-1;
+        return '<circle class="'+(last?'u':'')+'" cx="'+X(i)+'" cy="'+Y(h.hcp)+'" r="'+(last?5:3)+'"/><text class="'+(last?'u':'')+'" x="'+X(i)+'" y="'+(Y(h.hcp)-9)+'" text-anchor="'+(i===0?'start':last?'end':'middle')+'"'+(i===0?' dx="-6"':last?' dx="6"':'')+'>'+(!last && vals[i+1]===h.hcp ? '' : num(h.hcp))+'</text>'; }).join('')+
+      '<text class="f" x="8" y="116">'+fecha(pts[0])+'</text><text class="f" x="312" y="116" text-anchor="end">'+fecha(pts[n-1])+'</text></svg>';
   } else { wrap.style.display = 'none'; }
 }
 
