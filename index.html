@@ -375,6 +375,7 @@ button,[role=button]{touch-action:manipulation}
 .sw-dist{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:10px;font-size:15px}
 .gsec{display:flex;flex-direction:column;gap:14px}.gsec[hidden]{display:none}
 .sw-dd{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}.sw-dd summary{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;cursor:pointer}
+.sw-vlink{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px 40px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}.sw-vlink::before{content:"▶";font-size:10px}
 </style>
 
 </head>
@@ -929,17 +930,17 @@ const WORK = { 1:FZA_A, 4:FZA_A, 6:FZA_B,
   0:{ n:'Descanso', min:0, note:'El músculo crece descansando. Hoy, 15 minutos de swing suave y el fisio con estiramientos.', blocks:[] } };
 // Swing en casa dentro de la hora de Físico: ocupa lo que queda hasta 60 minutos.
 const SWF = {
-  pared:{n:'La pared',d:'De espaldas a una pared, con los glúteos rozándola y sin palo. Al bajar, lo primero es el glúteo izquierdo buscando la pared; las manos siguen arriba.'},
-  mano:{n:'Mano en la cadera, codo al bolsillo',d:'Mano izquierda en la cadera izquierda. Sube solo con el brazo derecho y para. Tira de la cadera hacia atrás y luego deja caer el codo al bolsillo. Cuenta «cadera… codo».'},
-  zancada:{n:'Giro de cadera en zancada',d:'Palo en los hombros, un paso corto atrás y el tronco algo inclinado. Gira el pecho sobre la pierna de delante sin levantarte. Sin peso y sin llegar al tope.'},
-  fase0:{n:'Swings de 9 a 3, sin bola',d:'Sube hasta que el brazo izquierdo quede paralelo al suelo y acaba con el derecho paralelo al otro lado. Piensa solo en: glúteo izquierdo atrás.'},
-  fase1:{n:'Toalla bajo las axilas',d:'Toalla sujeta bajo las dos axilas. Swings de tres cuartos sin que se caiga, con el pecho girando hasta el final.'},
-  fase2:{n:'Swing lento completo',d:'Al aire: cuenta «uno, dos, tres» al subir y «ya» al bajar. Subes lento, bajas decidido.'},
-  parada:{n:'Parada en el impacto',d:'Ponte en la foto del impacto: hebilla girada al objetivo, peso a la izquierda y manos por delante. Aguanta 3 segundos.'}
+  pared:{v:'https://www.youtube.com/shorts/fOpifmb8KZo',n:'La pared',d:'De espaldas a una pared, con los glúteos rozándola y sin palo. Al bajar, lo primero es el glúteo izquierdo buscando la pared; las manos siguen arriba.'},
+  mano:{v:'https://www.youtube.com/watch?v=dQLkfGY1fJc',n:'Mano en la cadera, codo al bolsillo',d:'Mano izquierda en la cadera izquierda. Sube solo con el brazo derecho y para. Tira de la cadera hacia atrás y luego deja caer el codo al bolsillo. Cuenta «cadera… codo».'},
+  zancada:{v:'https://www.youtube.com/watch?v=qC7W7Zs52KA',n:'Giro de cadera en zancada',d:'Palo en los hombros, un paso corto atrás y el tronco algo inclinado. Gira el pecho sobre la pierna de delante sin levantarte. Sin peso y sin llegar al tope.'},
+  fase0:{v:'https://www.youtube.com/watch?v=UVlG-52uBjA',n:'Swings de 9 a 3, sin bola',d:'Sube hasta que el brazo izquierdo quede paralelo al suelo y acaba con el derecho paralelo al otro lado. Piensa solo en: glúteo izquierdo atrás.'},
+  fase1:{v:'https://www.youtube.com/watch?v=PrVcYQPO1iE',n:'Toalla bajo las axilas',d:'Toalla sujeta bajo las dos axilas. Swings de tres cuartos sin que se caiga, con el pecho girando hasta el final.'},
+  fase2:{v:'https://www.youtube.com/watch?v=ok9PTHWYN1M',n:'Swing lento completo',d:'Al aire: cuenta «uno, dos, tres» al subir y «ya» al bajar. Subes lento, bajas decidido.'},
+  parada:{v:'https://www.youtube.com/watch?v=GiA0kW54a-I',n:'Parada en el impacto',d:'Ponte en la foto del impacto: hebilla girada al objetivo, peso a la izquierda y manos por delante. Aguanta 3 segundos.'}
 };
 function swingFit(dow) {
   var w = WORK[dow], base = w.min || w.blocks.reduce(function(a,b){ return a + b.min; }, 0), libre = 60 - base - 25, f = swState().f, ex;
-  var E = function(k, q){ return {id:'sw_'+k, n:SWF[k].n, q:q, d:SWF[k].d}; };
+  var E = function(k, q){ return {id:'sw_'+k, n:SWF[k].n, q:q, d:SWF[k].d, v:SWF[k].v}; };
   if (libre >= 15) return {base:base, min:15, ex:[E('pared','2 × 10'), E('mano','2 × 10'), E('zancada','2 × 8 por lado'), E('parada','10 veces'), E('fase'+f,'2 × 10')]};
   if (libre >= 6) return {base:base, min:6, ex:[E('pared','2 × 10'), E('mano','2 × 10'), E('zancada','8 por lado')]};
   if (libre >= 4) return {base:base, min:libre, ex:[E('pared','10 veces'), E('mano','10 veces'), E('zancada','8 por lado')]};
@@ -950,7 +951,7 @@ function swingBlock(k) {
   var dow = keyDate(k).getDay(), sf = swingFit(dow), d = planDay(k), f = swState().f;
   return '<section class="blk"><div class="hd"><h2>Swing</h2><span>'+sf.min+' min</span></div><p class="sm">'+['Semanas 1–2','Semanas 3–4','Semanas 5–6'][f]+'. Una sola idea: '+SW.PLAN[f].idea.toLowerCase()+'.</p><div class="rows">'+
     sf.ex.map(function(e){ var on = !!d.ex[e.id];
-      return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleEx(\''+e.id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+e.n+'</strong><b>'+e.q+'</b><em>'+e.d+'</em></span></button>'; }).join('')+
+      return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleEx(\''+e.id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+e.n+'</strong><b>'+e.q+'</b><em>'+e.d+'</em></span></button>'+(e.v ? '<a class="sw-vlink" href="'+e.v+'" target="_blank" rel="noopener">Ver vídeo</a>' : ''); }).join('')+
     '</div><button class="lk" onclick="golfTab(\'entrenar\');navigate(\'golf\')">Ver la sesión de bolas en Golf</button></section>';
 }
 // Rutina única de fisio y golf: f = ejercicio del fisio, g = estiramiento de golf. El costado va una sola vez.
