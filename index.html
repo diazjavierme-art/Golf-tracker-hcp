@@ -373,6 +373,8 @@ button,[role=button]{touch-action:manipulation}
 .sw-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink)}.sw-chk input{width:22px;height:22px;accent-color:var(--go)}
 .sw-out{margin-top:10px;font-size:17px;font-weight:600}
 .sw-dist{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:10px;font-size:15px}
+.gsec{display:flex;flex-direction:column;gap:14px}.gsec[hidden]{display:none}
+.sw-dd{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}.sw-dd summary{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -398,9 +400,12 @@ button,[role=button]{touch-action:manipulation}
 
 <!-- ══════ GOLF ══════ -->
 <div class="screen" id="screen-golf">
-  <div class="header"><h1>Golf</h1><p>Hándicap y sesiones de práctica</p><span id="home-badge" hidden></span></div>
+  <div class="header"><h1>Golf</h1><p>Objetivo 2027: hándicap 7</p><span id="home-badge" hidden></span></div>
   <div class="wrap">
 
+    <div class="sw-seg" id="golf-tabs" role="group" aria-label="Sección de golf"></div>
+
+    <div class="gsec" id="golf-progreso" hidden>
     <!-- HCP HERO -->
     <div class="hcp-hero">
       <div class="hcp-top">
@@ -445,15 +450,6 @@ button,[role=button]{touch-action:manipulation}
       </div>
     </div>
 
-    <!-- Actualizar HCP manual -->
-    <div class="card" style="padding:14px 16px">
-      <div style="font-size:13px;font-weight:700;margin-bottom:10px">Actualizar HCP</div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input type="number" id="rfeg-hcp-input" placeholder="Nuevo HCP (ej: 11.4)" step="0.1" min="0" max="54" class="field-input" style="margin-top:0">
-        <button onclick="guardarHCPManual()" style="padding:12px 16px;background:var(--ink);border:none;border-radius:8px;color:var(--on-ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0">Guardar</button>
-      </div>
-    </div>
-
     <!-- RACHA -->
     <div class="streak-card">
       <div class="streak-icon"></div>
@@ -469,25 +465,27 @@ button,[role=button]{touch-action:manipulation}
       <div class="week-grid" id="week-grid"></div>
     </div>
 
-    <!-- PLAN DE SWING -->
-    <section class="job"><h2>Plan de swing</h2><p>Objetivo 2027: hándicap 7. Driver en calle, hierros 5, 6 y 7, distancias y approach.</p><button class="btn pri" onclick="navigate('swing')">Abrir el plan</button></section>
+    <div id="sw-progreso" class="gsec"></div>
+    </div>
+
+    <div class="gsec" id="golf-entrenar">
+    <div id="sw-entrenar" class="gsec"></div>
 
     <!-- SESIONES -->
     <div style="display:flex;flex-direction:column;gap:8px">
-      <p style="font-size:13px;color:var(--muted);font-weight:700">Iniciar sesión</p>
+      <p style="font-size:13px;color:var(--muted);font-weight:700">Sesiones con puntuación: putt, juego corto y hierros</p>
       <button class="cta-btn d1" onclick="goTrain(1)">Día 1 · Putting + Juego Corto</button>
       <button class="cta-btn d2" onclick="goTrain(2)">Día 2 · Hierros + Campo</button>
       <button class="cta-btn d2" onclick="goTrain(3)">Día 3 · Híbridos + Hierros Largos</button>
       <button class="lk" onclick="navigate('train')">Ver los ejercicios de cada día</button>
     </div>
+    </div>
+
+    <div class="gsec" id="golf-campo" hidden>
+    <div id="sw-campo" class="gsec"></div>
+    </div>
 
   </div>
-</div>
-
-<!-- ══════ PLAN DE SWING ══════ -->
-<div class="screen" id="screen-swing">
-  <div class="header"><h1>Plan de swing</h1><p>Seis semanas, tres fases</p><button class="lk" onclick="navigate('golf')">Volver a Golf</button></div>
-  <div class="wrap" id="swing-container"></div>
 </div>
 
 <!-- ══════ ENTRENO ══════ -->
@@ -953,7 +951,7 @@ function swingBlock(k) {
   return '<section class="blk"><div class="hd"><h2>Swing</h2><span>'+sf.min+' min</span></div><p class="sm">'+['Semanas 1–2','Semanas 3–4','Semanas 5–6'][f]+'. Una sola idea: '+SW.PLAN[f].idea.toLowerCase()+'.</p><div class="rows">'+
     sf.ex.map(function(e){ var on = !!d.ex[e.id];
       return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="toggleEx(\''+e.id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+e.n+'</strong><b>'+e.q+'</b><em>'+e.d+'</em></span></button>'; }).join('')+
-    '</div><button class="lk" onclick="navigate(\'swing\')">Ver el plan de swing completo</button></section>';
+    '</div><button class="lk" onclick="golfTab(\'entrenar\');navigate(\'golf\')">Ver la sesión de bolas en Golf</button></section>';
 }
 // Rutina única de fisio y golf: f = ejercicio del fisio, g = estiramiento de golf. El costado va una sola vez.
 const RUTINA = ['f0','g0','f2','f4','f5','f6','f7','f1','f3','g1','g2'];
@@ -1018,14 +1016,13 @@ function navigate(s) {
   document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('active'); });
   document.querySelectorAll('.nav-btn').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('screen-'+s).classList.add('active');
-  var nb = document.getElementById('nav-'+({train:'golf',report:'golf',swing:'golf'}[s]||s)); if (nb) nb.classList.add('active');
+  var nb = document.getElementById('nav-'+({train:'golf',report:'golf'}[s]||s)); if (nb) nb.classList.add('active');
   window.scrollTo(0,0);
   conLectura(function(){
   if (s==='home')    renderHome();
-  if (s==='golf')    renderHome();
+  if (s==='golf')    { renderHome(); renderSwing(); }
   if (s==='food')    renderPlan();
   if (s==='train')   renderTrain();
-  if (s==='swing')   renderSwing();
   if (s==='fit')     renderFitScreen();
   if (s==='report')  renderReport();
   if (s==='ajustes') renderAjustes();
@@ -2392,14 +2389,13 @@ function salirSesion() {
 // ══════════════════════════════════════════════════════════
 var SW = {"EX":{"calienta":{"n":"Calentar la espalda","obj":"No empezar nunca en frío con la lumbar.","how":["Gato‑camello de pie, apoyado en el palo: 10","Giros de pecho con el palo en los hombros: 10 por lado","10 swings al aire, cada vez un poco más rápido"],"fin":"Suelto y sin tirantez en la lumbar."},"pared":{"n":"La pared","obj":"Que el glúteo izquierdo gire atrás antes de que bajen las manos.","how":["De espaldas a una pared, los dos glúteos rozándola, postura de golf, sin palo","Sube","Al bajar, lo primero es el glúteo izquierdo buscando la pared","Las manos siguen arriba cuando el glúteo toca"],"fin":"Glúteo izquierdo en la pared, el derecho despegado, talón izquierdo en el suelo, hebilla al objetivo.","vid":[["La pared, en 1 minuto (inglés)","https://www.youtube.com/shorts/fOpifmb8KZo"]]},"mano":{"n":"Mano en la cadera, codo al bolsillo","obj":"Sentir el orden: primero cadera, después brazo.","how":["Mano izquierda sobre la cadera izquierda","Sube solo con el brazo derecho y para arriba","La mano izquierda tira de la cadera hacia atrás","Después el codo derecho cae al bolsillo derecho","Tan lento que puedas contar «cadera… codo»"],"fin":"Hebilla al objetivo, codo derecho pegado al costado, peso en el pie izquierdo.","vid":[["Cómo se mueven las caderas (español)","https://www.youtube.com/watch?v=uepOValSeJY"]]},"zancada":{"n":"Giro en zancada","tag":"Coque Insua","obj":"Girar sobre la pierna de delante sin levantarte ni irte hacia la bola.","how":["Palo sobre los hombros, brazos cruzados","Paso corto atrás con una pierna, tronco un poco inclinado","Gira el pecho sobre la pierna de delante sin perder la inclinación","Vuelve despacio. Sin peso y sin llegar al tope"],"fin":"Pecho girado, misma inclinación que al empezar, rodilla de delante quieta.","vid":[["Artículo con el ejercicio","https://www.mallorcadiario.com/manten-tu-postura"]]},"toallaCasa":{"n":"Toalla bajo las axilas, sin bola","tag":"Coque Insua","obj":"Que los brazos vayan con el pecho y el pecho no se pare.","how":["Toalla cruzada por el pecho, sujeta bajo las dos axilas","Swings de tres cuartos sin que se caiga"],"fin":"Pecho al objetivo y la toalla en su sitio. Si se cae por la izquierda, el pecho se ha parado.","vid":[["Reel de Golf Q Coach","https://www.instagram.com/reel/DhckQ78uJLO/"],["La toalla, explicada (inglés)","https://www.youtube.com/watch?v=PrVcYQPO1iE"]]},"separadas":{"n":"Manos separadas","tag":"Coque Insua","obj":"Que sea imposible pegar tirando de manos. Es tu ejercicio clave.","how":["Hierro 8, bola en el centro","Mano derecha cuatro dedos más abajo que la izquierda, sin tocarse","Medio swing, suave","Solo sale bien si gira el cuerpo"],"fin":"Manos a la altura de la cadera izquierda, palo al objetivo, hebilla girada. Bolas bajas de 50 a 70 m.","vid":[["Reel de Golf Q Coach","https://www.instagram.com/reel/DhckQ78uJLO/"],["Manos separadas (inglés)","https://www.youtube.com/watch?v=KYdQUzb8HPA"]]},"parada":{"n":"Parada en el impacto","obj":"Enseñar al cuerpo dónde tiene que estar al llegar a la bola.","how":["Sin subir, ponte en la foto del impacto: hebilla girada, peso a la izquierda, manos por delante de la bola","Aguanta 3 segundos","Sube corto y pega volviendo a esa foto"],"fin":"Igual que empezaste, con el talón izquierdo en el suelo."},"nueveTres":{"n":"De 9 a 3","obj":"Contacto limpio con el cuerpo girando.","how":["Sube hasta que el brazo izquierdo esté paralelo al suelo","Pega y para cuando el derecho esté paralelo al otro lado","Bajada decidida, sin frenar"],"fin":"Brazos estirados al objetivo, pecho y hebilla mirando al objetivo.","vid":[["De 9 a 3 (inglés)","https://www.youtube.com/watch?v=UVlG-52uBjA"]]},"toallaBolas":{"n":"Toalla bajo las axilas, con bola","tag":"Coque Insua","obj":"Pecho girando hasta el final, sin frenar.","how":["Toalla bajo las dos axilas","Tres cuartos de swing con hierro 8"],"fin":"Pecho al objetivo y la toalla sin caerse.","vid":[["Reel de Golf Q Coach","https://www.instagram.com/reel/DhckQ78uJLO/"],["La toalla, explicada (inglés)","https://www.youtube.com/watch?v=PrVcYQPO1iE"]]},"strike":{"n":"Strike Wedge detrás de la bola","obj":"Dejar de tocar el suelo antes que la bola.","how":["Sin accesorio, detrás de la bola","Hierro 8 a 15 cm: 10 bolas","Hierro 8 a 13 cm: 10 bolas","Hierro 9 a 11 cm: 10 bolas","Apunta cuántas veces lo tocas de cada 10"],"fin":"Sin tocar el aparato y con la chuleta por delante de la bola.","svg":"<svg viewBox=\"0 0 340 120\" role=\"img\" aria-label=\"Esquema: el Strike Wedge se coloca detrás de la bola, a 15, 13 y 11 centímetros\"><line x1=\"20\" y1=\"70\" x2=\"320\" y2=\"70\" stroke=\"var(--line)\" stroke-width=\"2\"/><rect x=\"60\" y=\"56\" width=\"46\" height=\"28\" rx=\"4\" fill=\"var(--bad)\"/><text x=\"83\" y=\"46\" text-anchor=\"middle\">Strike Wedge</text><circle cx=\"230\" cy=\"70\" r=\"11\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"230\" y=\"46\" text-anchor=\"middle\">Bola</text><line x1=\"106\" y1=\"98\" x2=\"219\" y2=\"98\" stroke=\"var(--go)\" stroke-width=\"2\"/><line x1=\"106\" y1=\"92\" x2=\"106\" y2=\"104\" stroke=\"var(--go)\" stroke-width=\"2\"/><line x1=\"219\" y1=\"92\" x2=\"219\" y2=\"104\" stroke=\"var(--go)\" stroke-width=\"2\"/><text x=\"162\" y=\"116\" text-anchor=\"middle\">15 → 13 → 11 cm</text><path d=\"M262 70h44m-9-7 9 7-9 7\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text class=\"m\" x=\"290\" y=\"96\" text-anchor=\"middle\">objetivo</text></svg>"},"completos":{"n":"Swing completo, hierro 8","obj":"Comprobar que lo trabajado aguanta a velocidad normal.","how":["Un swing de práctica de 9 a 3","Luego swing completo pensando solo en la idea de la fase"],"fin":"En equilibrio sobre el pie izquierdo."},"adelantada":{"n":"Bola adelantada, cara separada","tag":"Coque Insua","obj":"Obligarte a empujar con las piernas y girar para llegar.","how":["Bola por delante del pie izquierdo","El palo en su sitio normal, lejos de la bola","Para alcanzarla, vete al pie izquierdo y gira"],"fin":"Todo el peso a la izquierda, pecho al objetivo. Las bolas salen a la izquierda: es lo correcto.","vid":[["Reel de Golf Q Coach","https://www.instagram.com/reel/DhckQ78uJLO/"]]},"madera":{"n":"Madera 3 desde tee bajo","obj":"Quitar el freno en la bajada.","how":["Tee muy bajo","Sube lento, como ya haces","Cuenta «uno, dos, tres» arriba y «ya» abajo","Barre, sin querer levantar la bola"],"fin":"En equilibrio sobre el pie izquierdo, sin quedarte atrás."},"driver":{"n":"Driver","tag":"ajuste de Coque Insua","obj":"Mantener lo que funciona y que el palo llegue más de dentro.","how":["Separado una cuarta, bola un poco hacia la punta de la cara","Hombros un poco girados e inclinados a la derecha","Subida lenta, codo derecho al bolsillo","Las 10 primeras, a media fuerza"],"fin":"Hebilla al objetivo, de pie sobre el izquierdo, sin ponerte de puntillas.","vid":[["Tips de driver de Coque Insua","https://www.mallorcadiario.com/en-blanco"]]},"calle":{"n":"Driver a la calle con tu fade","obj":"Línea antes que metros. Jugar siempre la misma curva, la que te sale: de izquierda a derecha.","how":["Elige dos referencias al fondo que marquen una calle de unos 30 metros","Tee en el lado derecho del tee y apunta al borde izquierdo de la calle","Deja que la bola caiga a la derecha: no intentes enderezarla ni pegar draw","Subida amplia y lenta, y pega al 80 %","Pon spray o talco en la cara: si la marca sale en la punta, acércate dos dedos","Apunta cuántas de 10 quedan dentro"],"fin":"En equilibrio sobre el pie izquierdo, viendo la bola caer dentro de tus dos referencias. Objetivo: 7 de 10."},"hierros567":{"n":"Hierros 5, 6 y 7","obj":"Que los hierros largos lleguen al green. Son los que deciden si un drive en calle acaba en par.","how":["5 bolas con cada uno, empezando por el 7","Las dos primeras de cada palo, de 9 a 3; las tres siguientes, swing completo","Misma idea que con el hierro 8: quédate bajo hasta pegar","Bola un dedo más adelantada que con el 8 y barre: no la intentes levantar","Elige un objetivo y cuenta cuántas caen a menos de 15 metros"],"fin":"Pecho al objetivo y chuleta fina por delante de la bola. Objetivo: 3 de 5 con cada palo."},"distancias":{"n":"Mi tabla de distancias","obj":"Dejar de quedarte corto. En el campo se juega la distancia media, no la del mejor golpe.","how":["5 bolas con cada palo, del wedge al hierro 5 y el híbrido","Quita la mejor y la peor y apunta dónde caen las otras tres, de vuelo, no rodando","Ese número es tu distancia con ese palo","En el campo: el palo que cubre la distancia al fondo del green, no a la bandera","Con frío o viento en contra, un palo más"],"fin":"Con una nota en el móvil con tus metros reales por palo. Referencia de diciembre: wedge de 48° 90 m, hierro 8 unos 110 m, hierro 6 unos 130 m."},"approach":{"n":"Approach: primer bote en green","obj":"Que la bola caiga dentro del green y no en el antegreen, donde el bote no se puede prever.","how":["Elige dónde quieres que bote la bola, no dónde quieres que acabe","Ese punto tiene que estar dos o tres pasos dentro del green","Pon una toalla o un aro a esa distancia y haz que la bola caiga encima","Si hay mucho green hasta la bandera, palo con menos vuelo y más rodada; si hay poco, el de 56° y más vuelo","Mira el punto de bote, no la bandera, al hacer el swing de práctica"],"fin":"Sabiendo con cada wedge cuánto vuela y cuánto rueda. Objetivo: 7 de 10 botando en la toalla."},"hoyos":{"n":"Hoyos imaginarios","obj":"Pegar como en el campo: un solo intento.","how":["Elige un hoyo que conozcas","Driver, hierro, wedge: una bola cada uno","Cambia de palo y de objetivo en cada bola"],"fin":"Rutina completa antes de cada bola, sin repetir golpes."}},"PLAN":[{"idea":"Glúteo izquierdo atrás","sub":"O dicho a tu manera: quédate bajo hasta pegar. Es lo mismo. No pienses en nada más.","pasa":"En un vídeo de frente, la hebilla ya no mira a la bola en el impacto en 7 de 10 swings de 9 a 3.","casa":[["calienta","3 min"],["pared","2 × 10"],["mano","2 × 10"],["zancada","2 × 8 por lado"]],"bolas":[["calienta","3 min"],["separadas","10 bolas"],["parada","5 sin bola + 5 con bola"],["nueveTres","15 bolas"],["hierros567","15 bolas"],["calle","10 bolas"],["approach","10 bolas"]],"campo":["Calienta 3 minutos antes de salir","9 hoyos sin apuntar resultado","Antes de cada hierro, un swing de práctica de 9 a 3","Al pegar, solo mirar la bola","Driver: tu fade, apuntando al borde izquierdo de la calle","A green: el palo que te sale, más uno","Apunta calles, greenes y tripateos"]},{"idea":"Pecho al objetivo","sub":"Sin pararte en la bola. El giro de cadera ya es solo calentamiento.","pasa":"Tocas el Strike Wedge 2 veces o menos de cada 10 a 13 cm, y en el campo pegas detrás 2 veces o menos en 9 hoyos.","casa":[["calienta","3 min"],["pared","1 × 10"],["mano","1 × 10"],["toallaCasa","2 × 10"],["zancada","2 × 8 por lado"]],"bolas":[["calienta","3 min"],["separadas","5 bolas"],["toallaBolas","10 bolas"],["strike","20 bolas"],["hierros567","15 bolas"],["calle","10 bolas"],["approach","10 bolas"]],"campo":["Calienta 3 minutos antes de salir","9 hoyos","Apunta cuántos hierros pegas detrás","Un swing de práctica con el pecho hasta el final antes de cada golpe","Driver: tu fade, apuntando al borde izquierdo de la calle","A green: el palo que te sale, más uno","Apunta calles, greenes y tripateos"]},{"idea":"Subo lento, bajo decidido","sub":"Madera, driver y llevarlo al campo.","pasa":"Grabamos de frente y desde atrás con hierro 8 y driver, y lo medimos igual que el 15 de diciembre.","casa":[["calienta","3 min"],["pared","1 × 10"],["zancada","1 × 8 por lado"]],"bolas":[["calienta","3 min"],["separadas","5 bolas"],["adelantada","5 bolas"],["distancias","una vez por semana"],["hierros567","15 bolas"],["madera","10 bolas"],["calle","15 bolas"],["approach","10 bolas"],["hoyos","10 bolas"]],"campo":["Calienta 3 minutos antes de salir","9 o 18 hoyos","Si estás en apuros, a la calle","Con viento en contra, un palo más y swing suave","Después de un fuera de límites, híbrido o hierro","Driver: tu fade, apuntando al borde izquierdo de la calle","A green: el palo que te sale, más uno","Apunta calles, greenes y tripateos"]}],"SOS":[["Pego detrás","Un palo más y swing de 9 a 3, con la bola un dedo más atrás."],["El driver se abre","Comprueba la cuarta de separación y los hombros un poco a la derecha. Media fuerza durante un hoyo."],["Dos drivers a la derecha","Híbrido o madera desde el tee hasta acabar la vuelta."],["La madera 3 se engarrota","Cámbiala por el híbrido. Madera 3 solo desde tee hasta la semana 5."],["Le doy con la punta del driver","Acércate dos dedos a la bola y no encojas los brazos al pegar. Pega al 80 % un par de hoyos."],["Me quedo corto de green","Un palo más del que te sale, siempre. A 140 metros, hierro 5 o híbrido, no el 6."],["El approach bota en el antegreen","Elige el punto de bote dos o tres pasos dentro del green y coge el palo que vuele hasta ahí. Mejor pasarte un poco que quedarte en el borde."],["Tripateo","Desde lejos, piensa solo en la distancia: deja el primer putt dentro de un metro. El problema suele ser el hierro que te dejó lejos."],["Noto la lumbar","Tres cuartos de swing el resto de la vuelta, o lo dejas. Si sigue mañana, fisio."]],"NUMS":[["Giro de cadera en el impacto","12° a 19°","30°",53,83,"profesional 36°"],["Cadera hacia la bola","4 a 7 cm","2 cm",31,75,"cuanto menos, mejor"],["Ritmo subida / bajada, hierro","2,2 a 1","3 a 1",69,94,"profesional 3 a 1"],["Hierros pegados detrás en 9 hoyos","3","1 o menos",25,75,"hoyos 1, 4 y 7 el 14 dic"],["Calles con el driver","7 de 14","10 de 14",50,71,"31 dic en Pineda; en julio, 71%"],["Greenes cogidos","5 de 18","9 de 18",28,50,"5 dic; en julio, 50%"],["Tripateos por vuelta","3","1 o menos",25,75,"hoyos 14, 15 y 17 el 31 dic"]]};
 var SW_META = {casa:3,bolas:2,campo:1}, SW_LBL = {casa:'Casa',bolas:'Bolas',campo:'Campo'}, swOpenId = null;
-function swState() { var s = jget('j_swing', null); if (!s || typeof s !== 'object') s = {}; s.f = s.f || 0; s.s = (!s.s || s.s === 'casa') ? 'bolas' : s.s; s.ck = s.ck || {}; s.wk = s.wk || {}; if (typeof s.sos !== 'number') s.sos = -1; return s; }
+function swState() { var s = jget('j_swing', null); if (!s || typeof s !== 'object') s = {}; s.f = s.f || 0; s.s = (!s.s || s.s === 'casa') ? 'bolas' : s.s; s.ck = s.ck || {}; s.wk = s.wk || {}; if (typeof s.sos !== 'number') s.sos = -1; var lun = new Date(); lun.setDate(lun.getDate() - ((lun.getDay()+6)%7)); var wid = lun.getFullYear()+'-'+(lun.getMonth()+1)+'-'+lun.getDate(); if (s.wid !== wid) { s.wid = wid; s.wk = {}; } return s; }
 function swSet(fn) { var s = swState(); fn(s); jset('j_swing', s); renderSwing(); }
 function swFase(i) { swOpenId = null; swSet(function(s){ s.f = i; }); }
-function swSitio(k) { swOpenId = null; swSet(function(s){ s.s = k; }); }
-function swTog(id) { swSet(function(s){ var k = s.f+'-'+s.s; s.ck[k] = s.ck[k] || {}; s.ck[k][id] = s.ck[k][id] ? 0 : 1; }); }
+function golfTab(t) { var s = swState(); s.tab = t; jset('j_swing', s); renderSwing(); window.scrollTo(0,0); }
+function swTog(sit, id) { swSet(function(s){ var k = s.f+'-'+sit; s.ck[k] = s.ck[k] || {}; s.ck[k][id] = s.ck[k][id] ? 0 : 1; }); }
 function swOpen(id) { swOpenId = swOpenId === id ? null : id; renderSwing(); }
-function swDone() { swSet(function(s){ s.wk[s.f] = s.wk[s.f] || {}; s.wk[s.f][s.s] = (s.wk[s.f][s.s] || 0) + 1; s.ck[s.f+'-'+s.s] = {}; }); showToast('Sesión apuntada'); }
-function swWeek() { swSet(function(s){ s.wk[s.f] = {}; }); showToast('Semana nueva'); }
+function swDone(sit) { swSet(function(s){ s.wk[s.f] = s.wk[s.f] || {}; s.wk[s.f][sit] = (s.wk[s.f][sit] || 0) + 1; s.ck[s.f+'-'+sit] = {}; }); showToast(sit === 'campo' ? 'Vuelta apuntada' : 'Sesión apuntada'); }
 function swSos(i) { swSet(function(s){ s.sos = s.sos === i ? -1 : i; }); }
 var SW_APUNTA = [
   ['Desde el tee:','apunta a donde tu bola mala siga en juego. Con tu fade, al borde izquierdo de la calle. Si a la derecha hay agua o fuera de límites, más a la izquierda todavía, o híbrido.'],
@@ -2424,41 +2420,49 @@ function swPalo() {
     out.textContent = faltan ? 'Más largo que tu '+top.n.toLowerCase()+' ('+top.m+' m). Coge el palo siguiente, y apunta abajo los metros de tus híbridos y tu madera para afinar.' : 'No llegas con ningún palo. Juega corto a tu distancia favorita de wedge.'; return; }
   out.textContent = L[i].n+'. Tu media con él: '+L[i].m+' m. Cuento 5 metros más que la bandera para que te quedes en green y no corto'+(s.frio ? ', y un palo más por el frío o el viento' : '')+'.';
 }
-function swItems(s) { var p = SW.PLAN[s.f]; return s.s === 'campo' ? p.campo.map(function(t,i){ return {id:'c'+i, n:t}; }) : p[s.s].map(function(x){ var e = SW.EX[x[0]]; return {id:x[0], n:e.n, d:x[1], e:e}; }); }
+function swItems(s, sit) { var p = SW.PLAN[s.f]; return sit === 'campo' ? p.campo.map(function(t,i){ return {id:'c'+i, n:t}; }) : p[sit].map(function(x){ var e = SW.EX[x[0]]; return {id:x[0], n:e.n, d:x[1], e:e}; }); }
 function swDet(e) {
   return '<div class="sw-det"><h3>Objetivo</h3><p>'+esc(e.obj)+'</p><h3>Cómo se hace</h3><ol>'+e.how.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol><h3>Cómo acabas</h3><p>'+esc(e.fin)+'</p>'+
     (e.svg || '')+(e.vid ? '<div class="sw-vid">'+e.vid.map(function(v){ return '<a href="'+esc(v[1])+'" target="_blank" rel="noopener">'+esc(v[0])+'</a>'; }).join('')+'</div>' : '')+'</div>';
 }
+function swLista(s, sit, titulo, boton) {
+  var ck = s.ck[s.f+'-'+sit] || {}, it = swItems(s, sit), done = it.filter(function(x){ return ck[x.id]; }).length, w = (s.wk[s.f] || {})[sit] || 0, m = SW_META[sit];
+  return '<section class="blk"><div class="hd"><h2>'+titulo+'</h2><span>'+done+' de '+it.length+'</span></div><div class="rows">'+
+    it.map(function(x){ var on = !!ck[x.id], open = swOpenId === x.id;
+      return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="swTog(\''+sit+'\',\''+x.id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+esc(x.n)+'</strong>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</span></button>'+
+        (x.e ? '<button class="lk sw-lk" aria-expanded="'+open+'" onclick="swOpen(\''+x.id+'\')">'+(open?'Ocultar':'Cómo se hace'+(x.e.vid?' y vídeo':''))+'</button>'+(open?swDet(x.e):'') : ''); }).join('')+
+    '</div><button class="btn pri"'+(done<it.length?' disabled':'')+' onclick="swDone(\''+sit+'\')">'+boton+'</button>'+
+    '<p class="sm">Esta semana: '+Math.min(w,m)+' de '+m+'.</p></section>';
+}
 function renderSwing() {
-  var c = document.getElementById('swing-container'); if (!c) return;
-  var s = swState(), p = SW.PLAN[s.f], ck = s.ck[s.f+'-'+s.s] || {}, it = swItems(s);
-  var done = it.filter(function(x){ return ck[x.id]; }).length, w = (s.wk[s.f] || {})[s.s] || 0, m = SW_META[s.s];
-  var fases = [['Semanas 1–2','Cadera'],['Semanas 3–4','Contacto'],['Semanas 5–6','Palos largos']], sitios = [['bolas','Bolas','70 bolas'],['campo','Campo','9 hoyos']];
-  c.innerHTML =
-    '<section class="blk"><h2>Objetivo 2027: hándicap 7</h2><p class="sm">Hacen falta seis vueltas de 80 desde blancas en Pineda, o cinco de 79 u 80. Control en verano: hándicap 9.</p><p class="sm">Prioridades, en este orden: driver en calle con tu fade; hierros 5, 6 y 7 a green; saber tus distancias de verdad; y en el approach, primer bote dentro del green.</p></section>'+
-    '<div class="sw-seg" role="group" aria-label="Fase">'+fases.map(function(f,i){ return '<button class="'+(i===s.f?'on':'')+'" aria-pressed="'+(i===s.f)+'" onclick="swFase('+i+')">'+f[0]+'<small>'+f[1]+'</small></button>'; }).join('')+'</div>'+
+  var s = swState(), tab = s.tab || 'entrenar', p = SW.PLAN[s.f];
+  ['entrenar','campo','progreso'].forEach(function(t){ var e = document.getElementById('golf-'+t); if (e) e.hidden = t !== tab; });
+  var T = document.getElementById('golf-tabs'), A = document.getElementById('sw-entrenar'), B = document.getElementById('sw-campo'), C = document.getElementById('sw-progreso');
+  if (T) T.innerHTML = [['entrenar','Entrenar','Bolas y casa'],['campo','Campo','Antes y durante'],['progreso','Progreso','Hándicap']].map(function(x){ return '<button class="'+(x[0]===tab?'on':'')+'" aria-pressed="'+(x[0]===tab)+'" onclick="golfTab(\''+x[0]+'\')">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join('');
+  var fases = [['Semanas 1–2','Cadera'],['Semanas 3–4','Contacto'],['Semanas 5–6','Palos largos']];
+  if (A) A.innerHTML =
     '<section class="job"><h2>'+esc(p.idea)+'</h2><p>'+esc(p.sub)+'</p></section>'+
-    '<div class="sw-seg" style="grid-template-columns:repeat(2,minmax(0,1fr))" role="group" aria-label="Dónde entrenas hoy">'+sitios.map(function(x){ return '<button class="'+(x[0]===s.s?'on':'')+'" aria-pressed="'+(x[0]===s.s)+'" onclick="swSitio(\''+x[0]+'\')">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join('')+'</div>'+
-    '<section class="blk"><div class="hd"><h2>Sesión de hoy</h2><span>'+done+' de '+it.length+'</span></div><div class="rows">'+
-      it.map(function(x){ var on = !!ck[x.id], open = swOpenId === x.id;
-        return '<button class="row'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="swTog(\''+x.id+'\')"><span class="ck">'+(on?CHECK:'')+'</span><span class="tx"><strong>'+esc(x.n)+'</strong>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+'</span></button>'+
-          (x.e ? '<button class="lk sw-lk" aria-expanded="'+open+'" onclick="swOpen(\''+x.id+'\')">'+(open?'Ocultar':'Cómo se hace'+(x.e.vid?' y vídeo':''))+'</button>'+(open?swDet(x.e):'') : ''); }).join('')+
-      '</div><button class="btn pri"'+(done<it.length?' disabled':'')+' onclick="swDone()">Sesión hecha</button>'+
-      '<p class="sm">'+SW_LBL[s.s]+' esta semana: '+Math.min(w,m)+' de '+m+'.</p><button class="lk" onclick="swWeek()">Empezar semana nueva</button></section>'+
-    '<section class="blk"><h2>Los ejercicios de casa</h2><p class="sm">Están en Físico, dentro de tu hora diaria, y cambian solos con la fase que elijas aquí.</p><button class="btn" onclick="navigate(\'fit\')">Ir a Físico</button></section>'+
-    '<section class="blk"><h2>Pasas de fase si</h2><p class="sm">'+esc(p.pasa)+'</p></section>'+
-    '<section class="blk"><h2>En el campo me pasa esto</h2><div class="sw-chips" role="group" aria-label="Fallo en el campo">'+SW.SOS.map(function(x,i){ return '<button class="'+(i===s.sos?'on':'')+'" aria-pressed="'+(i===s.sos)+'" onclick="swSos('+i+')">'+esc(x[0])+'</button>'; }).join('')+'</div>'+
-      '<p aria-live="polite">'+esc(s.sos>=0 ? SW.SOS[s.sos][1] : 'Toca lo que te está pasando y te digo el golpe siguiente. El swing no se arregla en mitad de una vuelta.')+'</p></section>'+
-    '<section class="blk"><h2>A dónde apunto</h2><div class="sw-reg">'+SW_APUNTA.map(function(x){ return '<p><strong>'+esc(x[0])+'</strong> '+esc(x[1])+'</p>'; }).join('')+'</div></section>'+
-    '<section class="blk"><h2>Qué palo cojo</h2><p class="sm">Pon los metros a la bandera y te digo el palo, con tus distancias de abajo.</p>'+
+    '<div class="sw-seg" role="group" aria-label="Fase">'+fases.map(function(f,i){ return '<button class="'+(i===s.f?'on':'')+'" aria-pressed="'+(i===s.f)+'" onclick="swFase('+i+')">'+f[0]+'<small>'+f[1]+'</small></button>'; }).join('')+'</div>'+
+    swLista(s, 'bolas', 'Sesión de bolas', 'Sesión hecha')+
+    '<section class="blk"><h2>En casa</h2><p class="sm">Los ejercicios de casa están en Físico, dentro de tu hora diaria, y cambian solos con la fase.</p><button class="btn" onclick="navigate(\'fit\')">Ir a Físico</button></section>';
+  if (B) B.innerHTML =
+    swLista(s, 'campo', 'Hoy en el campo', 'Vuelta hecha')+
+    '<section class="blk"><h2>Qué palo cojo</h2><p class="sm">Pon los metros a la bandera y te digo el palo, con tus distancias.</p>'+
       '<div class="sw-q"><label for="sw-m">Metros a bandera</label><input id="sw-m" type="number" inputmode="numeric" min="20" max="260" placeholder="140" oninput="swPalo()">'+
       '<label class="sw-chk"><input id="sw-frio" type="checkbox"'+(s.frio?' checked':'')+' onchange="swFrio(this.checked)"> Hace frío o hay viento en contra</label></div>'+
       '<p id="sw-palo-out" class="sw-out" aria-live="polite">Escribe los metros.</p>'+
-      '<h3 class="sw-h3">Mis distancias de vuelo</h3><p class="sm">Tu golpe normal, no el mejor. Rellénalas con el ejercicio de la tabla de distancias.</p><div class="sw-dist">'+
-      SW_PALOS.map(function(c){ var v = swDists(s)[c[0]]; return '<label for="sw-d-'+c[0]+'">'+c[1]+'</label><input id="sw-d-'+c[0]+'" type="number" inputmode="numeric" min="10" max="320" value="'+(v||'')+'" placeholder="m" onchange="swDist(\''+c[0]+'\',this.value)">'; }).join('')+'</div></section>'+
+      '<details class="sw-dd"'+(swDistOpen?' open':'')+' ontoggle="swDistOpen=this.open"><summary>Mis distancias de vuelo</summary><p class="sm">Tu golpe normal, no el mejor.</p><div class="sw-dist">'+
+      SW_PALOS.map(function(c){ var v = swDists(s)[c[0]]; return '<label for="sw-d-'+c[0]+'">'+c[1]+'</label><input id="sw-d-'+c[0]+'" type="number" inputmode="numeric" min="10" max="320" value="'+(v||'')+'" placeholder="m" onchange="swDist(\''+c[0]+'\',this.value)">'; }).join('')+'</div></details></section>'+
+    '<section class="blk"><h2>Me pasa esto</h2><div class="sw-chips" role="group" aria-label="Fallo en el campo">'+SW.SOS.map(function(x,i){ return '<button class="'+(i===s.sos?'on':'')+'" aria-pressed="'+(i===s.sos)+'" onclick="swSos('+i+')">'+esc(x[0])+'</button>'; }).join('')+'</div>'+
+      '<p aria-live="polite">'+esc(s.sos>=0 ? SW.SOS[s.sos][1] : 'Toca lo que te está pasando y te digo el golpe siguiente.')+'</p></section>'+
+    '<section class="blk"><h2>A dónde apunto</h2><div class="sw-reg">'+SW_APUNTA.map(function(x){ return '<p><strong>'+esc(x[0])+'</strong> '+esc(x[1])+'</p>'; }).join('')+'</div></section>';
+  if (C) C.innerHTML =
+    '<section class="blk"><h2>Objetivo 2027: hándicap 7</h2><p class="sm">Hacen falta seis vueltas de 80 desde blancas en Pineda, o cinco de 79 u 80. Control en verano: hándicap 9.</p><p class="sm">Prioridades, en este orden: driver en calle con tu fade; hierros 5, 6 y 7 a green; saber tus distancias; y en el approach, primer bote dentro del green.</p></section>'+
     '<section class="blk"><h2>Mis números</h2>'+SW.NUMS.map(function(x){ return '<div class="sw-n"><div><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+' → '+esc(x[2])+'</span></div><div class="sw-tr"><i style="width:'+x[3]+'%"></i><b style="left:calc('+x[4]+'% - 2px)"></b></div><div><span>'+esc(x[5])+'</span></div></div>'; }).join('')+
-      '<p class="sm">Barra verde: dónde estás. Marca negra: objetivo. Los tres primeros se miden con vídeo; el resto, en cada vuelta.</p></section>';
+      '<p class="sm">Barra verde: dónde estás. Marca negra: objetivo. Los tres primeros se miden con vídeo; el resto, en cada vuelta.</p></section>'+
+    '<section class="blk"><h2>Pasas de fase si</h2><p class="sm">'+esc(p.pasa)+'</p></section>';
 }
+var swDistOpen = false;
 
 function showToast(msg) {
   var t = document.getElementById('toast');
